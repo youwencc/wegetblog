@@ -35,3 +35,35 @@ desktop.ini
 
 # MCP 产物目录（久伴 Agent 自动添加）
 ai_temp/
+
+# 久伴 Agent 忽略基线（打开工作区时自动补齐，不需要的行可自行删除）
+# 本应用约定（AI 约定本地私有，临时目录与元数据不入库）
+AGENTS.md
+# 依赖与构建产物
+node_modules/
+vendor/
+dist/
+build/
+out/
+target/
+bin/
+obj/
+.next/
+.nuxt/
+.output/
+__pycache__/
+*.pyc
+.godot/
+# 缓存 / 测试报告 / 日志
+.cache/
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+logs/
+# 系统与编辑器杂项
+.idea/
+# 机密（.example/.template/.dist 模板后缀保留入库）
+.env
+.env.local
+.env.*.local
