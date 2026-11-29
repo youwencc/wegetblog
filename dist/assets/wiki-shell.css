@@ -168,15 +168,21 @@ body.wiki .btn:active { transform: none; }
   --pink: var(--ws-pink);
 }
 
-/* ---------- 5. 各页面的布局适配 ---------- */
+/* ---------- 5. 各页面的布局适配 ----------
+   宽度原则：主站 .shell 固定 1040px 只服务主站页面；wiki 页各自的内容/
+   页脚容器在此按页放开到与正文同宽，避免页脚卡在 1040px 造成右侧错位。
+   页头 .header-inner 保持主站 1040px，不与正文同宽（视觉上页头居中是刻意的）。 */
+
 /* 5.1 Agent Wiki：固定侧栏 + 粘性工具条（主站头部为文档流，不再让出高度） */
 body.wiki--agent .sidebar { top: 0; height: 100vh; }
 body.wiki--agent .topbar { top: 0; }
 body.wiki--agent .topbar .logo { display: none; }
 body.wiki--agent .topbar { padding: 10px 24px; }
-body.wiki--agent .footer-shell { margin-left: 300px; }
-@media (max-width: 960px) {
-  body.wiki--agent .footer-shell { margin-left: 0; }
+/* 页脚与 .layout（sidebar 300 + main 流体）同宽，不再用 margin-left 硬凑 */
+body.wiki--agent .footer-shell {
+  width: min(1680px, calc(100% - 48px));
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* 5.2 Git Wiki：自身工具条改名 .git-bar（避免与主站 .site-header 撞名），吸顶即可 */
@@ -185,12 +191,36 @@ body.wiki--git .git-bar .brand,
 body.wiki--git .git-bar .header-divider { display: none; }
 /* 主题切换已由主站头部承担，隐藏工具条自带按钮避免重复 */
 body.wiki--git #themeBtn { display: none; }
+/* 布局容器放开到 1680px（原 1040px 把正文压成小条） */
+body.wiki--git .shell:not(.header-inner) {
+  width: min(1680px, calc(100% - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
 body.wiki--git .sidebar { top: var(--header-h); height: calc(100vh - var(--header-h)); }
 @media (max-width: 960px) {
   body.wiki--git .sidebar { top: var(--header-h); height: calc(100vh - var(--header-h)); }
   body.wiki--git .sidebar-scrim { inset: var(--header-h) 0 0; }
 }
-body.wiki--git .footer-shell { margin-top: 0; border-top: 1px solid var(--ws-line, var(--ws-rule)); }
+body.wiki--git .footer-shell {
+  margin-top: 0;
+  border-top: 1px solid var(--ws-line, var(--ws-rule));
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  padding: 26px 0 32px;
+}
+body.wiki--git .footer-shell .main-menu {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  padding: 0;
+}
 
 /* ---------- 6. 文档型知识库（架构选型等）：侧栏 + 正文 ---------- */
 body.wiki--doc { --doc-side: 248px; --ws-shell: 1240px; }
@@ -250,7 +280,12 @@ body.wiki--doc .doc-side-tip {
 }
 
 body.wiki--doc .doc-main { margin-left: 0; min-width: 0; flex: 1; }
-body.wiki--doc .footer-shell { margin-left: var(--doc-side); }
+/* 页脚与正文同宽居中，不再用 margin-left: var(--doc-side) 硬凑 */
+body.wiki--doc .footer-shell {
+  width: min(var(--ws-shell), calc(100% - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
 
 body.wiki--doc .doc-bar {
   position: sticky;
@@ -489,7 +524,7 @@ body.wiki--doc .doc-body {
   }
   body.wiki--doc.is-side-open .doc-side { display: block; }
   body.wiki--doc .doc-main { margin-left: 0; }
-  body.wiki--doc .footer-shell { margin-left: 0; }
+  body.wiki--doc .footer-shell { width: calc(100% - 32px); margin-left: auto; margin-right: auto; }
   body.wiki--doc .doc-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   body.wiki--doc .doc-stats { grid-template-columns: 1fr 1fr; }
 }
