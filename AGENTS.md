@@ -11,7 +11,7 @@
 - `app/content/` → `seed.json` 种子数据，`install.php` / `render-preview.php` 依赖
 - `app/storage/` → 预留空目录，全仓库无引用；勿往里放东西
 - `public/` → 虚拟主机 Web 根：`admin.php` 后台、一次性 `install.php`（上线后删除）
-- `dist/` → 发布产物（整站静态页 + sitemap/feed），Pages 部署源；只生成不手改
+- `dist/` → 发布产物（整站静态页 + sitemap/feed），Pages 部署源；只生成不手改。例外：`dist/wiki/*.html` 4 页是原地维护的源文件（不走 publish 注入管线，改动后需手工 bump 引用里的 `?v=`）
 - `tools/` → 命令行 PHP/Node 脚本（自检/导入导出/发布/预览/改密），从仓库根运行
 - `posts/`、`intro/` → 重构前手写静态页留档（`publish_site()` 会把 `posts/` 原样复制进 dist）；不作新内容入口
 - `assets/` → 旧版共享静态资源留档，构建不使用（构建源是 `app/assets/`）；不新增
@@ -48,6 +48,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - 文章正文 HTML：每个 `<h2>` 必须带 `id`（右侧目录自动生成）；作品「参数表」一行一条 `名称 | 内容`、「要点」每行一条（列表只展示前三条）。
 - 数据库迁移：改表结构改 `app/schema.sql` 并在 `app/lib/install.php` 加迁移分支，不写独立迁移脚本。
 - 内容复用通道：AI 写文章走 `tools/posts-import.php`（JSON 驱动），导出复用走 `tools/posts-export.php`。
+- 静态页资产版本：`app/lib/publish.php` 写盘时经 `inject_asset_versions()` 给 style.css/main.js/fonts.css 引用自动注入 mtime 版本号；wiki 4 页 HTML 不走此通道，`?v=` 手工维护。
 - 目录卫生：新文件先查上方目录地图，地图没覆盖时看相邻同类文件的归属，不堆仓库根；临时/验证脚本、日志、导出数据、中间产物一律进 `tmp/` 或 `ai_temp/`（均已 gitignore），收尾只交代这两目录之外的新增文件；构建产物只进 `dist/`（构建系统输出）；文件命名跟随既有风格（小写连字符），路径只用 ASCII；删除或移动文件时同步清理旧引用。
 
 ## 工作纪律
@@ -66,5 +67,8 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - 内容改动只在数据库与 `dist/` 生效；`posts/`、`intro/` 是旧版留档，别往里加新文章。
 - 删除内容后需重新生成一次静态站；发布后需手动 commit + push（不走自动部署管线）。
 - `tools/posts-import.php` 首参是 JSON 文件路径（相对仓库根），传目录会退出码 1；导入成功才自动发布，失败只入库不发布。
+- 改 `app/assets/` 的 style.css/main.js 后，要 bump `dist/wiki/*.html` 引用里的 `?v=`（wiki 页版本号手工维护）：2026-11-29 线上 git/agent 页错位即因用户端 CDN 缓存了旧 CSS。
+- GitHub Pages 走 Fastly，assets 缓存 max-age=600：推送后 10 分钟内边缘节点新旧混搭属正常；本地复核需强刷（Ctrl+F5）。
+- wiki 页 CSS 加载顺序约定：git/agent 页 wiki-shell.css 在页内内联 style 之前、doc 型两页（architecture/models）在内联之后；改 wiki 页样式时先核对各页当前顺序，勿随意重排。
 
-<!-- AGENTS.md 由 /init 更新于 2026-11-28 -->
+<!-- AGENTS.md 由 /init 更新于 2026-11-29 -->
