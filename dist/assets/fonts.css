@@ -1,13 +1,86 @@
-/* 本地字体定义。Noto Sans SC 400 镜像自原远程 CSS 实际返回的字体；
+/* 本地字体定义（全站零外部字体请求：Poppins / JetBrains Mono / Noto Sans SC / Noto Serif SC 均自托管）。
+   Poppins 与 JetBrains Mono 为 latin 子集 woff2（来自 @fontsource 5.3.0，npmmirror 镜像），
+   只覆盖拉丁字母数字与常见西文标点；中文与全角标点继续由 Noto Sans SC / 系统字体回退。
+   Noto Sans SC 400 镜像自原远程 CSS 实际返回的字体；
    Noto Serif SC 为按站点文案 + GB2312 常用字子集化的可变字体 woff2（覆盖 200-900 字重），
    供 --serif 栈使用，消除 Windows 回退宋体的可读性问题。 */
+
+/* ---- Poppins（--sans 栈首位，拉丁字形） ---- */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/poppins-latin-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/poppins-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/poppins-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/poppins-latin-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/poppins-latin-700.woff2') format('woff2');
+}
+
+/* ---- JetBrains Mono（--mono 栈首位，代码与标签） ---- */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-700.woff2') format('woff2');
+}
+
+/* ---- 中文回退字体 ---- */
 @font-face {
   font-family: 'Noto Sans SC';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url('fonts/noto-sans-sc-400.ttf') format('truetype');
-}@font-face {
+}
+@font-face {
   font-family: 'Noto Serif SC';
   font-style: normal;
   font-weight: 200 900;
