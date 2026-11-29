@@ -15,7 +15,8 @@
 <meta name="author" content="电脑小百科">
 <link rel="canonical" href="https://weget.site/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#f7f3e9">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eff1ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="电脑小百科 · 技术笔记">
@@ -25,10 +26,13 @@
 <meta property="og:url" content="https://weget.site/">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="电脑小百科 · 技术笔记 RSS" href="https://weget.site/feed.xml">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23191712'/%3E%3Crect x='12' y='12' width='18' height='18' fill='%23a6432b'/%3E%3Crect x='34' y='34' width='18' height='18' fill='%23f8f6f0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121212'/%3E%3Crect x='12' y='12' width='18' height='18' fill='%237a9e85'/%3E%3Crect x='34' y='34' width='18' height='18' fill='%23eff1ec'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=1795868774">
-<script src="assets/main.js?v=1795868683" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=1795945482">
+<script src="assets/main.js?v=1795945466" defer></script>
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -70,10 +74,13 @@
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="aurora-orb" aria-hidden="true"></div>
+<div class="aurora-orb aurora-orb--2" aria-hidden="true"></div>
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="index.html" aria-label="电脑小百科的技术笔记，返回首页">
-      <span class="brand-name">电脑小百科</span>
+      <span class="brand-name">电脑<span class="brand-accent">小百科</span></span>
       <span class="brand-sep">/</span>
       <span class="brand-meta">技术笔记</span>
     </a>
@@ -94,116 +101,116 @@
       <a href="https://soft.weget.site" target="_blank" rel="noopener">软件下载</a>
       <a href="about.html">关于</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到深色模式">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="1.4"/></svg>
-    </button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题"></button>
   </div>
 </header>
 <main id="main">
-  <!-- ===== 首页 · 自我介绍 ===== -->
-  <section class="hero shell" id="top" data-rail="首页" aria-labelledby="hero-title">
+  <!-- ===== 首页 · 英雄区（整块玻璃卡） ===== -->
+  <section class="glass-panel hero" id="top" data-rail="首页" aria-labelledby="hero-title">
+    <p class="kicker">独立开发者 · 桌面软件与像素游戏</p>
+    <h1 id="hero-title">电脑<span class="h1-accent">小百科</span></h1>
+    <span class="name-roman">技术笔记 — Shantou, CN</span>
+
     <div class="hero-grid">
       <div>
-        <p class="kicker">独立开发者 · 桌面软件与像素游戏</p>
-        <h1 id="hero-title">电脑小百科</h1>
-        <span class="name-roman">技术笔记 — Shantou, CN</span>
         <p class="lede">
           我写 Windows 桌面小工具，也写网页像素游戏。这里放项目的来龙去脉、技术上的取舍，和一些没地方放的长文字。最近在把《像素数码工坊》从一个原型推到<strong>能真正玩下去</strong>的版本。
         </p>
         <div class="actions">
-          <a class="btn" href="blog.html">读文章 →</a>
-          <a class="btn btn--ghost" href="works.html">看作品</a>
+          <a class="btn" href="blog.html"><span class="rb-inner">读文章 →</span></a>
+          <a class="btn btn--ghost" href="works.html"><span class="rb-inner">看作品</span></a>
           <a class="link-quiet" href="about.html">关于我</a>
         </div>
       </div>
 
       <aside class="hero-side" aria-label="工位">
         <figure class="studio">
-          <svg viewBox="0 0 56 36" shape-rendering="crispEdges" role="img" aria-label="像素动画：一个穿红卫衣、戴耳机的人坐在木桌前敲代码，窗外在下雨">
-            <rect width="56" height="36" fill="var(--st-wall)"/>
-            <rect y="30" width="56" height="6" fill="var(--st-floor)"/>
-            <rect y="30" width="56" height="1" fill="var(--st-rule)"/>
+          <div class="studio-panel">
+            <svg viewBox="0 0 56 36" shape-rendering="crispEdges" role="img" aria-label="像素动画：一个穿绿色卫衣、戴耳机的人坐在木桌前敲代码，窗外在下雨">
+              <rect width="56" height="36" fill="var(--st-wall)"/>
+              <rect y="30" width="56" height="6" fill="var(--st-floor)"/>
+              <rect y="30" width="56" height="1" fill="var(--st-muted)"/>
 
-            <rect x="1" y="4" width="10" height="8" fill="var(--st-ink)"/>
-            <rect x="2" y="5" width="8" height="6" fill="var(--st-floor)"/>
-            <rect x="5" y="5" width="1" height="6" fill="var(--st-ink)"/>
-            <rect x="2" y="8" width="8" height="1" fill="var(--st-ink)"/>
-            <rect x="3" y="6" width="2" height="2" fill="var(--st-muted)"/>
-            <rect x="7" y="9" width="2" height="2" fill="var(--st-muted)"/>
-            <rect class="rain r1" x="4" y="6" width="1" height="2" fill="var(--st-ink)"/>
-            <rect class="rain r2" x="8" y="7" width="1" height="2" fill="var(--st-ink)"/>
+              <rect x="1" y="4" width="10" height="8" fill="var(--st-ink)"/>
+              <rect x="2" y="5" width="8" height="6" fill="var(--st-floor)"/>
+              <rect x="5" y="5" width="1" height="6" fill="var(--st-ink)"/>
+              <rect x="2" y="8" width="8" height="1" fill="var(--st-ink)"/>
+              <rect x="3" y="6" width="2" height="2" fill="var(--st-muted)"/>
+              <rect x="7" y="9" width="2" height="2" fill="var(--st-muted)"/>
+              <rect class="rain r1" x="4" y="6" width="1" height="2" fill="var(--st-ink)"/>
+              <rect class="rain r2" x="8" y="7" width="1" height="2" fill="var(--st-ink)"/>
 
-            <rect x="13" y="12" width="3" height="1" fill="var(--st-chair)"/>
-            <rect x="12" y="13" width="3" height="11" fill="var(--st-chair)"/>
-            <rect x="12" y="14" width="1" height="9" fill="var(--st-chair-edge)"/>
-            <rect x="12" y="26" width="13" height="1" fill="var(--st-chair)"/>
-            <rect x="18" y="27" width="2" height="3" fill="var(--st-muted)"/>
-            <rect x="13" y="30" width="12" height="1" fill="var(--st-chair)"/>
-            <rect x="12" y="31" width="2" height="2" fill="var(--st-chair)"/>
-            <rect x="13" y="32" width="1" height="1" fill="var(--st-chair-edge)"/>
-            <rect x="24" y="31" width="2" height="2" fill="var(--st-chair)"/>
-            <rect x="25" y="32" width="1" height="1" fill="var(--st-chair-edge)"/>
+              <rect x="13" y="12" width="3" height="1" fill="var(--st-chair)"/>
+              <rect x="12" y="13" width="3" height="11" fill="var(--st-chair)"/>
+              <rect x="12" y="14" width="1" height="9" fill="var(--st-chair-edge)"/>
+              <rect x="12" y="26" width="13" height="1" fill="var(--st-chair)"/>
+              <rect x="18" y="27" width="2" height="3" fill="var(--st-muted)"/>
+              <rect x="13" y="30" width="12" height="1" fill="var(--st-chair)"/>
+              <rect x="12" y="31" width="2" height="2" fill="var(--st-chair)"/>
+              <rect x="13" y="32" width="1" height="1" fill="var(--st-chair-edge)"/>
+              <rect x="24" y="31" width="2" height="2" fill="var(--st-chair)"/>
+              <rect x="25" y="32" width="1" height="1" fill="var(--st-chair-edge)"/>
 
-            <rect x="20" y="14" width="2" height="1" fill="var(--st-skin)"/>
-            <rect x="17" y="8" width="6" height="6" fill="var(--st-ink)"/>
-            <rect x="23" y="9" width="2" height="5" fill="var(--st-skin)"/>
-            <rect x="24" y="10" width="1" height="1" fill="var(--st-ink)"/>
-            <rect x="25" y="11" width="1" height="1" fill="var(--st-skin)"/>
-            <rect x="17" y="7" width="8" height="1" fill="var(--st-accent-soft)"/>
-            <rect x="16" y="9" width="1" height="3" fill="var(--st-accent-soft)"/>
-            <rect x="16" y="14" width="8" height="1" fill="var(--st-accent-soft)"/>
-            <rect x="15" y="15" width="10" height="1" fill="var(--st-accent)"/>
-            <rect x="15" y="16" width="10" height="8" fill="var(--st-accent)"/>
-            <rect x="24" y="16" width="1" height="8" fill="var(--st-accent-soft)"/>
+              <rect x="20" y="14" width="2" height="1" fill="var(--st-skin)"/>
+              <rect x="17" y="8" width="6" height="6" fill="var(--st-ink)"/>
+              <rect x="23" y="9" width="2" height="5" fill="var(--st-skin)"/>
+              <rect x="24" y="10" width="1" height="1" fill="var(--st-ink)"/>
+              <rect x="25" y="11" width="1" height="1" fill="var(--st-skin)"/>
+              <rect x="17" y="7" width="8" height="1" fill="var(--st-accent-soft)"/>
+              <rect x="16" y="9" width="1" height="3" fill="var(--st-accent-soft)"/>
+              <rect x="16" y="14" width="8" height="1" fill="var(--st-accent-soft)"/>
+              <rect x="15" y="15" width="10" height="1" fill="var(--st-accent)"/>
+              <rect x="15" y="16" width="10" height="8" fill="var(--st-accent)"/>
+              <rect x="24" y="16" width="1" height="8" fill="var(--st-accent-soft)"/>
 
-            <rect x="1" y="24" width="54" height="1" fill="var(--st-wood)"/>
-            <rect x="1" y="25" width="54" height="1" fill="var(--st-wood-dark)"/>
-            <rect x="7" y="26" width="2" height="7" fill="var(--st-wood-dark)"/>
-            <rect x="49" y="26" width="2" height="7" fill="var(--st-wood-dark)"/>
+              <rect x="1" y="24" width="54" height="1" fill="var(--st-wood)"/>
+              <rect x="1" y="25" width="54" height="1" fill="var(--st-wood-dark)"/>
+              <rect x="7" y="26" width="2" height="7" fill="var(--st-wood-dark)"/>
+              <rect x="49" y="26" width="2" height="7" fill="var(--st-wood-dark)"/>
 
-            <rect x="6" y="21" width="2" height="2" fill="var(--st-accent)"/>
-            <rect x="8" y="22" width="1" height="1" fill="var(--st-accent)"/>
-            <rect class="steam s1" x="6" y="19" width="1" height="1" fill="var(--st-paper)"/>
-            <rect class="steam s2" x="7" y="18" width="1" height="1" fill="var(--st-paper)"/>
-            <rect class="steam s3" x="6" y="17" width="1" height="1" fill="var(--st-paper)"/>
+              <rect x="6" y="21" width="2" height="2" fill="var(--st-accent)"/>
+              <rect x="8" y="22" width="1" height="1" fill="var(--st-accent)"/>
+              <rect class="steam s1" x="6" y="19" width="1" height="1" fill="var(--st-paper)"/>
+              <rect class="steam s2" x="7" y="18" width="1" height="1" fill="var(--st-paper)"/>
+              <rect class="steam s3" x="6" y="17" width="1" height="1" fill="var(--st-paper)"/>
 
-            <rect x="49" y="21" width="3" height="2" fill="var(--st-wood-dark)"/>
-            <rect x="50" y="19" width="1" height="2" fill="var(--st-leaf)"/>
-            <rect x="51" y="17" width="1" height="3" fill="var(--st-leaf)"/>
-            <rect x="48" y="19" width="1" height="2" fill="var(--st-leaf)"/>
-            <rect x="52" y="18" width="1" height="2" fill="var(--st-leaf)"/>
+              <rect x="49" y="21" width="3" height="2" fill="var(--st-wood-dark)"/>
+              <rect x="50" y="19" width="1" height="2" fill="var(--st-leaf)"/>
+              <rect x="51" y="17" width="1" height="3" fill="var(--st-leaf)"/>
+              <rect x="48" y="19" width="1" height="2" fill="var(--st-leaf)"/>
+              <rect x="52" y="18" width="1" height="2" fill="var(--st-leaf)"/>
 
-            <rect x="31" y="8" width="16" height="13" fill="var(--st-ink)"/>
-            <rect x="33" y="10" width="12" height="9" fill="var(--st-paper)"/>
-            <rect x="33" y="10" width="12" height="1" fill="var(--st-wall)"/>
-            <rect x="35" y="11" width="5" height="1" fill="var(--st-ink)"/>
-            <rect x="37" y="13" width="7" height="1" fill="var(--st-leaf)"/>
-            <rect x="35" y="15" width="4" height="1" fill="var(--st-accent)"/>
-            <rect x="36" y="17" width="7" height="1" fill="var(--st-muted)"/>
-            <rect class="screen-cursor" x="44" y="17" width="1" height="1" fill="var(--st-accent)"/>
-            <rect x="39" y="21" width="2" height="2" fill="var(--st-ink)"/>
-            <rect x="36" y="23" width="8" height="1" fill="var(--st-ink)"/>
+              <rect x="31" y="8" width="16" height="13" fill="var(--st-ink)"/>
+              <rect x="33" y="10" width="12" height="9" fill="var(--st-paper)"/>
+              <rect x="33" y="10" width="12" height="1" fill="var(--st-wall)"/>
+              <rect x="35" y="11" width="5" height="1" fill="var(--st-ink)"/>
+              <rect x="37" y="13" width="7" height="1" fill="var(--st-leaf)"/>
+              <rect x="35" y="15" width="4" height="1" fill="var(--st-accent)"/>
+              <rect x="36" y="17" width="7" height="1" fill="var(--st-muted)"/>
+              <rect class="screen-cursor" x="44" y="17" width="1" height="1" fill="var(--st-accent)"/>
+              <rect x="39" y="21" width="2" height="2" fill="var(--st-ink)"/>
+              <rect x="36" y="23" width="8" height="1" fill="var(--st-ink)"/>
 
-            <rect x="26" y="23" width="9" height="1" fill="var(--st-wall)"/>
-            <rect x="27" y="23" width="1" height="1" fill="var(--st-muted)"/>
-            <rect x="29" y="23" width="1" height="1" fill="var(--st-muted)"/>
-            <rect x="31" y="23" width="1" height="1" fill="var(--st-muted)"/>
-            <rect x="33" y="23" width="1" height="1" fill="var(--st-muted)"/>
+              <rect x="26" y="23" width="9" height="1" fill="var(--st-wall)"/>
+              <rect x="27" y="23" width="1" height="1" fill="var(--st-muted)"/>
+              <rect x="29" y="23" width="1" height="1" fill="var(--st-muted)"/>
+              <rect x="31" y="23" width="1" height="1" fill="var(--st-muted)"/>
+              <rect x="33" y="23" width="1" height="1" fill="var(--st-muted)"/>
 
-            <rect x="23" y="16" width="2" height="4" fill="var(--st-accent)"/>
-            <rect x="23" y="19" width="3" height="2" fill="var(--st-accent)"/>
-            <g class="typing">
-              <rect x="25" y="21" width="4" height="2" fill="var(--st-accent)"/>
-              <rect x="29" y="22" width="2" height="1" fill="var(--st-skin)"/>
-            </g>
-          </svg>
+              <rect x="23" y="16" width="2" height="4" fill="var(--st-accent)"/>
+              <rect x="23" y="19" width="3" height="2" fill="var(--st-accent)"/>
+              <g class="typing">
+                <rect x="25" y="21" width="4" height="2" fill="var(--st-accent)"/>
+                <rect x="29" y="22" width="2" height="1" fill="var(--st-skin)"/>
+              </g>
+            </svg>
+          </div>
           <figcaption><span class="studio-tag">Studio / 2026.11</span>房间加载改到第四版，屏幕上还没跑通</figcaption>
         </figure>
       </aside>
     </div>
 
-    <div class="figures"><div><b>09</b>篇文章</div><div><b>05</b>个作品</div><div><b>2021</b>开始写</div><div><b>2026.11.27</b>最近更新</div></div>
+    <div class="figures"><div><b>09</b><span>篇文章</span></div><div><b>05</b><span>个作品</span></div><div><b>2021</b><span>开始写</span></div><div><b>2026.11.27</b><span>最近更新</span></div></div>
     <div class="logbook" aria-label="工作日志">
       <p class="logbook-tag"><i class="logbook-dot" aria-hidden="true"></i>Logbook<span>近期</span></p>
       <div class="logbook-viewport">
@@ -234,78 +241,73 @@
   </section>
 
   <!-- ===== 首页 · 作品 ===== -->
-  <section class="section shell" id="works" data-rail="作品" aria-labelledby="works-title">
-    <div class="split">
-      <div class="rail">
-        <h2 class="rail-title" id="works-title">作品</h2>
-        <p class="rail-note">Selected / 5</p>
-        <a class="rail-more" href="works.html">全部作品 →</a>
-      </div>
-      <ul class="works">
-        <li><article class="work"><div class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="14" y="6" width="36" height="24" fill="none" stroke="var(--rule-strong)"/><circle cx="22" cy="14" r="3" fill="var(--accent)"/><circle cx="32" cy="14" r="3" fill="var(--ink)"/><circle cx="42" cy="14" r="3" fill="var(--rule-strong)"/><line x1="22" y1="17" x2="32" y2="22" stroke="var(--rule-strong)"/><line x1="42" y1="17" x2="32" y2="22" stroke="var(--rule-strong)"/><rect x="24" y="26" width="16" height="3" fill="var(--ink)"/></svg></div><div class="work-body"><div class="work-title"><h3><a href="works/jiuban-agent.html">久伴 Agent 智能编辑器</a></h3><span class="work-en">Desktop Coding Agent · 2026 —</span></div><p class="work-desc">久伴 Agent 是一台桌面编码智能体工作台：目录、编辑器、终端与 AI 面板同处一窗，多智能体拆分并行任务，本地知识库先检索再动手。Tauri 2 · Svelte 5 · Rust。</p><ul class="work-points"><li>Tauri 2 · Svelte 5</li><li>Rust · WebView2</li><li>多智能体编排</li></ul></div><div class="work-meta"><span class="status status--wip">智能AI编码 · 开发中....</span><div>2026.11 — 至今</div><div>单窗口三栏</div></div></article></li><li><article class="work"><div class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="10" y="8" width="34" height="28" rx="4" fill="none" stroke="var(--rule-strong)"/><circle cx="27" cy="22" r="6" fill="var(--accent)"/><path d="M44 16l8 6-8 6z" fill="var(--ink)"/></svg></div><div class="work-body"><div class="work-title"><h3><a href="works/micarec.html">MicaRec · 轻录屏</a></h3><span class="work-en">Light Screen Recorder · 2026 —</span></div><p class="work-desc">MicaRec 是一款免费无水印的桌面录屏软件：全屏、区域、指定窗口录制，支持系统声音、麦克风与摄像头，硬件加速自动适配，常用区域一键复用，全局热键与日志导出。</p><ul class="work-points"><li>桌面录屏 · Windows</li><li>系统声音 + 麦克风</li><li>硬件加速适配</li></ul></div><div class="work-meta"><span class="status status--wip">v2.1已发布</span><div>2026.3 — 2026.3.5</div><div>三模式录制</div></div></article></li><li><article class="work"><div class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="14" y="6" width="36" height="24" fill="none" stroke="var(--rule-strong)"/><rect x="17" y="9" width="30" height="18" fill="var(--paper-3)"/><rect x="21" y="12" width="4" height="4" fill="var(--accent)"/><rect x="27" y="12" width="4" height="4" fill="var(--ink)"/><rect x="33" y="12" width="4" height="4" fill="var(--rule-strong)"/><rect x="21" y="18" width="4" height="4" fill="var(--ink)"/><rect x="27" y="18" width="4" height="4" fill="var(--accent)"/><rect x="33" y="18" width="4" height="4" fill="var(--ink)"/><rect x="30" y="30" width="4" height="4" fill="var(--ink)"/><rect x="24" y="34" width="16" height="3" fill="var(--ink)"/></svg></div><div class="work-body"><div class="work-title"><h3><a href="works/pixel-workshop.html">像素数码工坊</a></h3><span class="work-en">Pixel Repair Shop · 2026 —</span></div><p class="work-desc">《像素数码工坊》是一个 PixiJS 网页像素经营游戏：继承一间快倒闭的电脑维修铺，靠诊断、报价和装机撑下去。故障靠推理，不靠随机。</p><ul class="work-points"><li>TypeScript</li><li>PixiJS 8</li><li>Vite</li></ul></div><div class="work-meta"><span class="status status--wip">进行中 · 垂直切片</span><div>2026.02 — 至今</div><div>目标 2013 核显 60 fps</div></div></article></li><li><article class="work"><div class="work-mark work-mark--eq" aria-hidden="true"><svg viewBox="0 0 64 44"><line x1="8" y1="36" x2="56" y2="36" stroke="var(--rule-strong)"/><rect x="12" y="22" width="5" height="13" fill="var(--ink)"/><rect x="21" y="14" width="5" height="21" fill="var(--ink)"/><rect x="30" y="25" width="5" height="10" fill="var(--ink)"/><rect x="39" y="9" width="5" height="26" fill="var(--accent)"/><rect x="48" y="19" width="5" height="16" fill="var(--ink)"/></svg></div><div class="work-body"><div class="work-title"><h3><a href="works/tinyplayer.html">TinyPlayer</a></h3><span class="work-en">Tray Music Player · 2025 —</span></div><p class="work-desc">TinyPlayer 是一个常驻 Windows 托盘的本地音乐播放器：拖文件夹、空格暂停、滚轮调音量。安装包 4.2MB，空闲内存 38MB，冷启动 0.4 秒。</p><ul class="work-points"><li>C# / WPF</li><li>NAudio · WASAPI</li><li>SQLite 曲库</li></ul></div><div class="work-meta"><span class="status status--live">v2.1 · 已发布</span><div>2025.04 — 至今</div><div>安装包 4.2 MB</div></div></article></li><li><article class="work"><div class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="3" y="4" width="58" height="36" fill="none" stroke="var(--rule-strong)"/><line x1="3" y1="12" x2="61" y2="12" stroke="var(--rule-strong)"/><rect x="6" y="7" width="2" height="2" fill="var(--accent)"/><rect x="10" y="7" width="2" height="2" fill="var(--rule-strong)"/><rect x="14" y="7" width="2" height="2" fill="var(--rule-strong)"/><rect x="9" y="18" width="38" height="4" fill="var(--rule-strong)"/><rect x="9" y="25" width="26" height="4" fill="var(--ink)"/><rect x="9" y="32" width="13" height="4" fill="var(--accent)"/></svg></div><div class="work-body"><div class="work-title"><h3><a href="works/winlite.html">WinLite</a></h3><span class="work-en">Windows Slim Tool · 2024 —</span></div><p class="work-desc">WinLite 是一个给旧 Windows 笔记本用的精简与调优工具：不做一键优化，每条变更可查、可撤销，动手前自动创建还原点。C# / .NET 8 / WPF，MIT 开源。</p><ul class="work-points"><li>C# / .NET 8</li><li>WPF + MVVM</li><li>PowerShell / CIM</li></ul></div><div class="work-meta"><span class="status status--live">开源 · 1.4k star</span><div>2024.03 — 至今</div><div>冷启动 3:12 → 0:48</div></div></article></li>      </ul>
+  <section class="section" id="works" data-rail="作品" aria-labelledby="works-title">
+    <div class="section-head">
+      <h2 id="works-title">作品</h2>
+      <span class="count">Selected / 05</span>
+      <a class="section-more" href="works.html">全部作品 →</a>
     </div>
+    <div class="work-list">
+            <a class="work-item" href="works/jiuban-agent.html"><span class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="14" y="6" width="36" height="24" fill="none" stroke="var(--rule-strong)"/><circle cx="22" cy="14" r="3" fill="var(--accent)"/><circle cx="32" cy="14" r="3" fill="var(--ink)"/><circle cx="42" cy="14" r="3" fill="var(--rule-strong)"/><line x1="22" y1="17" x2="32" y2="22" stroke="var(--rule-strong)"/><line x1="42" y1="17" x2="32" y2="22" stroke="var(--rule-strong)"/><rect x="24" y="26" width="16" height="3" fill="var(--ink)"/></svg></span><span class="work-main"><span class="work-title-row"><h3>久伴 Agent 智能编辑器</h3><span class="work-en">Desktop Coding Agent · 2026 —</span></span><span class="work-desc">久伴 Agent 是一台桌面编码智能体工作台：目录、编辑器、终端与 AI 面板同处一窗，多智能体拆分并行任务，本地知识库先检索再动手。Tauri 2 · Svelte 5 · Rust。</span><span class="work-points"><span>Tauri 2 · Svelte 5</span><span>Rust · WebView2</span><span>多智能体编排</span></span></span><span class="work-side"><span class="status status--wip">智能AI编码 · 开发中....</span><span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 13 12" fill="none"><path d="M1 6h10M7 1.5L11.5 6L7 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>            <a class="work-item" href="works/micarec.html"><span class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="10" y="8" width="34" height="28" rx="4" fill="none" stroke="var(--rule-strong)"/><circle cx="27" cy="22" r="6" fill="var(--accent)"/><path d="M44 16l8 6-8 6z" fill="var(--ink)"/></svg></span><span class="work-main"><span class="work-title-row"><h3>MicaRec · 轻录屏</h3><span class="work-en">Light Screen Recorder · 2026 —</span></span><span class="work-desc">MicaRec 是一款免费无水印的桌面录屏软件：全屏、区域、指定窗口录制，支持系统声音、麦克风与摄像头，硬件加速自动适配，常用区域一键复用，全局热键与日志导出。</span><span class="work-points"><span>桌面录屏 · Windows</span><span>系统声音 + 麦克风</span><span>硬件加速适配</span></span></span><span class="work-side"><span class="status status--wip">v2.1已发布</span><span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 13 12" fill="none"><path d="M1 6h10M7 1.5L11.5 6L7 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>            <a class="work-item" href="works/pixel-workshop.html"><span class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="14" y="6" width="36" height="24" fill="none" stroke="var(--rule-strong)"/><rect x="17" y="9" width="30" height="18" fill="var(--paper-3)"/><rect x="21" y="12" width="4" height="4" fill="var(--accent)"/><rect x="27" y="12" width="4" height="4" fill="var(--ink)"/><rect x="33" y="12" width="4" height="4" fill="var(--rule-strong)"/><rect x="21" y="18" width="4" height="4" fill="var(--ink)"/><rect x="27" y="18" width="4" height="4" fill="var(--accent)"/><rect x="33" y="18" width="4" height="4" fill="var(--ink)"/><rect x="30" y="30" width="4" height="4" fill="var(--ink)"/><rect x="24" y="34" width="16" height="3" fill="var(--ink)"/></svg></span><span class="work-main"><span class="work-title-row"><h3>像素数码工坊</h3><span class="work-en">Pixel Repair Shop · 2026 —</span></span><span class="work-desc">《像素数码工坊》是一个 PixiJS 网页像素经营游戏：继承一间快倒闭的电脑维修铺，靠诊断、报价和装机撑下去。故障靠推理，不靠随机。</span><span class="work-points"><span>TypeScript</span><span>PixiJS 8</span><span>Vite</span></span></span><span class="work-side"><span class="status status--wip">进行中 · 垂直切片</span><span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 13 12" fill="none"><path d="M1 6h10M7 1.5L11.5 6L7 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>            <a class="work-item" href="works/tinyplayer.html"><span class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><line x1="8" y1="36" x2="56" y2="36" stroke="var(--rule-strong)"/><rect x="12" y="22" width="5" height="13" fill="var(--ink)"/><rect x="21" y="14" width="5" height="21" fill="var(--ink)"/><rect x="30" y="25" width="5" height="10" fill="var(--ink)"/><rect x="39" y="9" width="5" height="26" fill="var(--accent)"/><rect x="48" y="19" width="5" height="16" fill="var(--ink)"/></svg></span><span class="work-main"><span class="work-title-row"><h3>TinyPlayer</h3><span class="work-en">Tray Music Player · 2025 —</span></span><span class="work-desc">TinyPlayer 是一个常驻 Windows 托盘的本地音乐播放器：拖文件夹、空格暂停、滚轮调音量。安装包 4.2MB，空闲内存 38MB，冷启动 0.4 秒。</span><span class="work-points"><span>C# / WPF</span><span>NAudio · WASAPI</span><span>SQLite 曲库</span></span></span><span class="work-side"><span class="status status--live">v2.1 · 已发布</span><span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 13 12" fill="none"><path d="M1 6h10M7 1.5L11.5 6L7 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>            <a class="work-item" href="works/winlite.html"><span class="work-mark" aria-hidden="true"><svg viewBox="0 0 64 44"><rect x="3" y="4" width="58" height="36" fill="none" stroke="var(--rule-strong)"/><line x1="3" y1="12" x2="61" y2="12" stroke="var(--rule-strong)"/><rect x="6" y="7" width="2" height="2" fill="var(--accent)"/><rect x="10" y="7" width="2" height="2" fill="var(--rule-strong)"/><rect x="14" y="7" width="2" height="2" fill="var(--rule-strong)"/><rect x="9" y="18" width="38" height="4" fill="var(--rule-strong)"/><rect x="9" y="25" width="26" height="4" fill="var(--ink)"/><rect x="9" y="32" width="13" height="4" fill="var(--accent)"/></svg></span><span class="work-main"><span class="work-title-row"><h3>WinLite</h3><span class="work-en">Windows Slim Tool · 2024 —</span></span><span class="work-desc">WinLite 是一个给旧 Windows 笔记本用的精简与调优工具：不做一键优化，每条变更可查、可撤销，动手前自动创建还原点。C# / .NET 8 / WPF，MIT 开源。</span><span class="work-points"><span>C# / .NET 8</span><span>WPF + MVVM</span><span>PowerShell / CIM</span></span></span><span class="work-side"><span class="status status--live">开源 · 1.4k star</span><span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 13 12" fill="none"><path d="M1 6h10M7 1.5L11.5 6L7 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>          </div>
   </section>
 
   <!-- ===== 首页 · 最近文章 ===== -->
-  <section class="section shell" id="recent" data-rail="文章" aria-labelledby="recent-title">
-    <div class="split">
-      <div class="rail">
-        <h2 class="rail-title" id="recent-title">最近文章</h2>
-        <p class="rail-note">Writing / 2026</p>
-        <a class="rail-more" href="blog.html">全部文章 →</a>
-      </div>
-      <ol class="entries"><li><a class="entry" href="posts/ai-workspace-hygiene.html"><time class="entry-date" datetime="2026-11-27">2026.11.27</time><span><span class="entry-head"><span class="entry-title">让 AI 保持目录整洁：四种乱法与一套对策</span><span class="entry-tag">AI</span></span><span class="entry-desc">AI 编码智能体把工作区搞乱的四种典型方式，以及在模板、提示词、流程层治理它们的完整方案。</span></span></a></li><li><a class="entry" href="posts/context-window-budget.html"><time class="entry-date" datetime="2026-11-26">2026.11.26</time><span><span class="entry-head"><span class="entry-title">上下文窗口不是内存，是工作台</span><span class="entry-tag">AI</span></span><span class="entry-desc">长上下文模型出来后，很多人把它当无限内存用，结果检索质量反而下降。这篇记一次把 200K 上下文从塞满改成只用 15K 后，准确率不降反升的经历。</span></span></a></li><li><a class="entry" href="posts/planning-loop-cost.html"><time class="entry-date" datetime="2026-11-26">2026.11.26</time><span><span class="entry-head"><span class="entry-title">「先规划后执行」听着很美，账算下来吓一跳</span><span class="entry-tag">AI</span></span><span class="entry-desc">给 Agent 加规划模块之前，先把 token 账算清楚。这篇记一次把 5 轮规划砍成 1 轮、成本降七成的经历，以及什么时候规划反而值得加。</span></span></a></li><li><a class="entry" href="posts/tool-calling-observability.html"><time class="entry-date" datetime="2026-11-26">2026.11.26</time><span><span class="entry-head"><span class="entry-title">调试 Agent 不能靠猜：给工具调用装一块仪表盘</span><span class="entry-tag">AI</span></span><span class="entry-desc">Agent 出错的十次里有九次，不是模型不行，是喂给它的工具结果不对。这篇记我怎么用一份结构化日志把「猜模型在想什么」变成「看模型每次调了什么、看到了什么」。</span></span></a></li></ol>    </div>
-  </section>
+  <section class="section" id="recent" data-rail="文章" aria-labelledby="recent-title">
+    <div class="section-head">
+      <h2 id="recent-title">最近文章</h2>
+      <span class="count">Writing / 2026</span>
+      <a class="section-more" href="blog.html">全部文章 →</a>
+    </div>
+    <div class="post-list"><a class="post-item" href="posts/ai-workspace-hygiene.html"><time class="post-date" datetime="2026-11-27">2026.11.27</time><span class="post-main"><span class="post-title-row"><span class="post-title">让 AI 保持目录整洁：四种乱法与一套对策</span><span class="post-tag">AI</span></span><span class="post-desc">AI 编码智能体把工作区搞乱的四种典型方式，以及在模板、提示词、流程层治理它们的完整方案。</span></span></a><a class="post-item" href="posts/context-window-budget.html"><time class="post-date" datetime="2026-11-26">2026.11.26</time><span class="post-main"><span class="post-title-row"><span class="post-title">上下文窗口不是内存，是工作台</span><span class="post-tag">AI</span></span><span class="post-desc">长上下文模型出来后，很多人把它当无限内存用，结果检索质量反而下降。这篇记一次把 200K 上下文从塞满改成只用 15K 后，准确率不降反升的经历。</span></span></a><a class="post-item" href="posts/planning-loop-cost.html"><time class="post-date" datetime="2026-11-26">2026.11.26</time><span class="post-main"><span class="post-title-row"><span class="post-title">「先规划后执行」听着很美，账算下来吓一跳</span><span class="post-tag">AI</span></span><span class="post-desc">给 Agent 加规划模块之前，先把 token 账算清楚。这篇记一次把 5 轮规划砍成 1 轮、成本降七成的经历，以及什么时候规划反而值得加。</span></span></a><a class="post-item" href="posts/tool-calling-observability.html"><time class="post-date" datetime="2026-11-26">2026.11.26</time><span class="post-main"><span class="post-title-row"><span class="post-title">调试 Agent 不能靠猜：给工具调用装一块仪表盘</span><span class="post-tag">AI</span></span><span class="post-desc">Agent 出错的十次里有九次，不是模型不行，是喂给它的工具结果不对。这篇记我怎么用一份结构化日志把「猜模型在想什么」变成「看模型每次调了什么、看到了什么」。</span></span></a></div>  </section>
 
   <!-- ===== 首页 · 摘录 ===== -->
-  <section class="pull-band" id="excerpt" data-rail="专栏" aria-labelledby="pull-title">
-    <div class="shell pull-band-inner">
-      <div class="pull-meta">
-        <p class="f-label" id="pull-title">Excerpt / 专栏</p>
-        <p class="pull-source">《把手艺做成产品》<br>2026.10.10</p>
-      </div>
-      <blockquote class="pull-quote">
-        <p>手艺的标准是自己满意，<br>产品的标准是别人不用问。</p>
-        <a href="column.html">读全文 →</a>
-      </blockquote>
-    </div>
+  <section class="pull-band glass-panel" id="excerpt" data-rail="专栏" aria-labelledby="pull-title">
+    <p class="pull-meta" id="pull-title">Excerpt / 专栏 ·《把手艺做成产品》· 2026.10.10</p>
+    <blockquote class="pull-quote">
+      <p>手艺的标准是自己满意，<br>产品的标准是别人不用问。</p>
+      <a href="column.html">读全文 →</a>
+    </blockquote>
   </section>
 
 </main>
-<footer class="site-footer">
-  <div class="shell">
-    <div class="wordmark">
-      <span class="wm-name">电脑小百科</span>
-      <span class="wm-meta">技术笔记 · Technical Notes</span>
-    </div>
-    <div class="footer-grid">
-      <div>
-        <p class="footer-name">技术笔记</p>
-        <p class="footer-note">桌面软件、像素游戏，以及把东西做完的过程。更新不固定，写清楚了才发。</p>
-      </div>
-      <div>
-        <p class="f-label">目录</p>
-        <ul class="f-links">
-          <li><a href="about.html">关于</a></li>
-          <li><a href="blog.html">博客</a></li>
-          <li><a href="column.html">专栏</a></li>
-          <li><a href="works.html">作品</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="f-label">联系</p>
-        <ul class="f-links">
-          <li><a href="mailto:2591735711@qq.com">联系邮箱</a></li>
-          <li><a href="https://github.com/youwencc/" rel="me noopener" target="_blank">GitHub开源</a></li>
-          <li><span>微信：e259800</span></li>
-          <li><span>QQ：2591735711</span></li>
-        </ul>
+<div class="shell footer-shell">
+  <nav class="main-menu" aria-label="站内导航">
+    <div class="menu-row">
+      <span class="menu-label">页面</span>
+      <div class="menu-links">
+        <a href="index.html">首页</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="about.html">关于</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="blog.html">博客</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="column.html">专栏</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="works.html">作品</a>
       </div>
     </div>
-    <div class="colophon">
-      <span>© 2021–2026 电脑小百科</span>
+    <div class="menu-row">
+      <span class="menu-label">知识库</span>
+      <div class="menu-links">
+        <a href="wiki/ai-agent-wiki.html">Agent 智能体</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="wiki/git.html">Git 常用命令</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="wiki/architecture.html">架构选型</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="wiki/models.html">模型对比</a>
+      </div>
     </div>
-  </div>
-</footer>
+    <div class="menu-row">
+      <span class="menu-label">更多</span>
+      <div class="menu-links">
+        <a href="https://soft.weget.site" target="_blank" rel="noopener">软件下载</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="https://github.com/youwencc" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+  <footer class="site-footer"><div class="footer-links">&copy; 2026 电脑小百科</div></footer>
+</div>
 </body>
 </html>

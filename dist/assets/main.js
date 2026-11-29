@@ -11,8 +11,8 @@
   /* ---- 主题 ---- */
   function setTheme(theme, persist) {
     root.setAttribute("data-theme", theme);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#14130e" : "#f7f3e9");
+    var meta = document.querySelector('meta[name="theme-color"]:not([media])') || document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#121212" : "#eff1ec");
     if (toggle) {
       toggle.setAttribute("aria-label", theme === "dark" ? "切换到浅色模式" : "切换到深色模式");
     }
@@ -65,7 +65,7 @@
       var ticking = false;
 
       function syncToc() {
-        var offset = 130;
+        var offset = 100;
         var current = links[0];
         links.forEach(function (link) {
           var el = document.getElementById(link.getAttribute("data-target"));
@@ -237,12 +237,11 @@
 
     document.body.appendChild(rail);
 
-    var headEl = document.querySelector(".site-header");
-    var headH = headEl ? headEl.offsetHeight : 64;
+    /* 页头随文档流滚动，激活判定用固定视口阈值 */
     var lastSync = 0;
 
     var syncRail = function () {
-      var line = headH + 90;
+      var line = 110;
       var current = railLinks[0];
       railLinks.forEach(function (a) {
         var el = document.getElementById(a.getAttribute("data-target"));
@@ -263,7 +262,7 @@
            平滑滚动交给 CSS 的 scroll-behavior；只在平滑不可用时才接管 */
         if (!("scrollBehavior" in document.documentElement.style)) {
           e.preventDefault();
-          var delta = el.getBoundingClientRect().top - headH - 18;
+          var delta = el.getBoundingClientRect().top - 24;
           window.scrollBy(0, delta);
         }
         a.blur();
@@ -277,10 +276,7 @@
       syncRail();
     }, { passive: true });
 
-    window.addEventListener("resize", function () {
-      headH = headEl ? headEl.offsetHeight : 64;
-      syncRail();
-    });
+    window.addEventListener("resize", syncRail);
 
     syncRail();
   }

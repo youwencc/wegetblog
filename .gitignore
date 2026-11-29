@@ -40,9 +40,9 @@ ai_temp/
 # 本应用约定（AI 约定本地私有，临时目录与元数据不入库）
 AGENTS.md
 # 依赖与构建产物
+# 注：dist/ 是 Pages 唯一部署源，故意不忽略（新增页面文件必须入库），勿再添加
 node_modules/
 vendor/
-dist/
 build/
 out/
 target/
