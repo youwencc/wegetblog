@@ -378,6 +378,9 @@ main#main {
 .section { margin-top: 44px; }
 .section--flush { margin-top: 14px; }
 .section--spec { margin-top: 28px; }
+/* 页头已入文档流：主内容与页头拉开间距，避免玻璃卡片粘连
+   （内页首区块的 .section 44px 经外边距折叠取 max，不受影响） */
+main#main { margin-top: 26px; }
 
 .split {
   display: grid;
@@ -1067,10 +1070,10 @@ html[data-theme="dark"] .theme-toggle::before {
   padding: 0 6px;
 }
 .section-head h2 {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--t2);
-  letter-spacing: .03em;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--t1);
+  letter-spacing: .02em;
 }
 .section-head .count {
   font-family: var(--mono);
@@ -1763,7 +1766,8 @@ html[data-theme="dark"] .theme-toggle::before {
 .post-head {
   padding: 16px 0 10px;
 }
-.post-title {
+/* 详情页大标题：限定作用域，避免同名规则覆盖首页/列表卡片的 .post-title */
+.post-head .post-title {
   font-size: clamp(26px, 3.6vw, 38px);
   line-height: 1.32;
   letter-spacing: -.015em;
@@ -2657,7 +2661,7 @@ section[id] { scroll-margin-top: 24px; }
   body { font-size: 15.5px; }
   .hero h1 { font-size: 26px; }
   .page-title { font-size: 28px; }
-  .post-title { font-size: 24px; }
+  .post-head .post-title { font-size: 24px; }
   .prose { font-size: 16px; }
   .brand-meta { display: none; }
   .actions { gap: 10px; }

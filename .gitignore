@@ -67,3 +67,6 @@ logs/
 .env
 .env.local
 .env.*.local
+
+# dist 根目录下的私人杂散文件（如简历 md）：站点内容只有 html/xml，勿入库
+/dist/*.md
