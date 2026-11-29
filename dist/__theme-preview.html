@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<iframe id="f" style="width:390px;height:844px;border:0"></iframe>
+<script>
+const q=new URLSearchParams(location.search);
+const f=document.getElementById('f');
+f.src=q.get('p')||'/index.html';
+f.onload=()=>setTimeout(()=>{ if(q.get('t')) f.contentDocument.documentElement.setAttribute('data-theme',q.get('t')); },200);
+</script>
+</body></html>

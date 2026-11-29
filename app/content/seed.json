@@ -505,16 +505,87 @@
         "mark_class": ""
       },
       "prev": {
-        "href": "jiuban-agent.html",
+        "href": "zhilian-erp.html",
         "dir": "← 上一个项目",
-        "label": "久伴 Agent · 桌面编码智能体工作台"
+        "label": "智联 ERP · 制造业管理系统"
       },
       "next": {
-        "href": "../works.html",
-        "dir": "回到列表 →",
-        "label": "全部作品"
+        "href": "jiuban-agent.html",
+        "dir": "下一个项目 →",
+        "label": "久伴 Agent · 桌面编码智能体工作台"
       },
       "canonical": "https://weget.site/works/micarec.html"
+    },
+    {
+      "slug": "zhilian-erp",
+      "url": "/works/zhilian-erp.html",
+      "title": "智联 ERP",
+      "seo_title": "智联 ERP — 制造业管理系统功能演示 | 作品 | 电脑小百科",
+      "description": "智联 ERP 功能演示：覆盖销售、采购、生产、库存、财务与经营分析，支持审批流转、BOM 领料、库存预警和飞书 / 钉钉移动协同。",
+      "eyebrow": "Works / Business · 2026 —",
+      "lede": "面向电脑配件与整机制造业务的 ERP 功能演示。从销售订单到采购、生产、库存和财务，把审批与业务单据串在同一条流程里。",
+      "meta": [
+        "功能演示动画",
+        "制造业 ERP",
+        "/",
+        "销售 · 采购 · 生产 · 库存",
+        "/",
+        "财务分析 · 移动协同"
+      ],
+      "specs": [
+        {
+          "label": "类型",
+          "value": "制造业 ERP · 功能演示"
+        },
+        {
+          "label": "模块",
+          "value": "销售、采购、生产、库存、财务"
+        },
+        {
+          "label": "协同",
+          "value": "飞书 / 钉钉审批与消息提醒"
+        },
+        {
+          "label": "状态",
+          "value": "功能演示动画，界面与功能以实际版本为准"
+        }
+      ],
+      "body_html": "<figure class=\"work-demo\">\n        <div class=\"demo-stage\">\n        <iframe src=\"../assets/demos/zhilian-erp/software-intro.html\" title=\"智联 ERP 功能演示\" loading=\"lazy\" allow=\"autoplay; fullscreen\" allowfullscreen frameborder=\"0\"></iframe>\n        </div>\n        <figcaption>功能演示动画：销售审批、生产领料、采购入库、库存预警、经营分析与移动协同，已接入循环背景乐。</figcaption>\n      </figure>\n\n      <h2 id=\"what\">这是什么</h2>\n      <p>智联 ERP 是一套面向电脑配件与整机制造业务的管理系统演示，把销售、采购、生产、库存和财务放进同一套单据与审批流程里。</p>\n\n      <h2 id=\"features\">功能</h2>\n      <ul>\n        <li><strong>销售与审批：</strong>订单提交、经理审批、状态回写，业务进展可追踪。</li>\n        <li><strong>生产管理：</strong>工单、BOM 领料、报工与操作留痕。</li>\n        <li><strong>采购与库存：</strong>采购申请、到货入库、安全库存预警与盘点调整。</li>\n        <li><strong>财务与分析：</strong>费用报销、收款冲减应收，以及出货、退货和毛利看板。</li>\n        <li><strong>权限与协同：</strong>角色权限、数据范围，以及飞书 / 钉钉手机审批。</li>\n      </ul>\n\n      <h2 id=\"status\">状态</h2>\n      <p>当前为功能演示动画，已接入循环 BGM 与声音开启引导；界面和功能以实际版本为准。</p>",
+      "related_html": "",
+      "app_type": "SoftwareApplication",
+      "application_category": "BusinessApplication",
+      "operating_system": "Web",
+      "version": "演示",
+      "published_at": "",
+      "updated_at": "",
+      "sort_order": 5,
+      "list": {
+        "desc": "面向电脑配件与整机制造的 ERP：销售、采购、生产、库存、财务一体化，支持 BOM 领料、库存预警和飞书 / 钉钉移动审批。",
+        "points": [
+          "销售 · 采购 · 生产",
+          "库存预警 · BOM 领料",
+          "财务与经营分析",
+          "飞书 / 钉钉协同"
+        ],
+        "status": "功能演示",
+        "status_class": "status--wip",
+        "period": "2026.11 — 至今",
+        "metric": "业务审批一体化",
+        "en": "Manufacturing ERP · 2026 —",
+        "mark_svg": "<svg viewBox=\"0 0 64 44\">\n                <rect x=\"8\" y=\"5\" width=\"48\" height=\"34\" rx=\"3\" fill=\"none\" stroke=\"var(--rule-strong)\"/>\n                <rect x=\"14\" y=\"12\" width=\"14\" height=\"4\" fill=\"var(--accent)\"/>\n                <rect x=\"14\" y=\"21\" width=\"7\" height=\"11\" fill=\"var(--ink)\"/>\n                <rect x=\"25\" y=\"18\" width=\"7\" height=\"14\" fill=\"var(--rule-strong)\"/>\n                <rect x=\"36\" y=\"14\" width=\"7\" height=\"18\" fill=\"var(--accent)\"/>\n                <rect x=\"47\" y=\"24\" width=\"4\" height=\"8\" fill=\"var(--ink)\"/>\n              </svg>",
+        "mark_class": ""
+      },
+      "prev": {
+        "href": "../works.html",
+        "dir": "← 返回列表",
+        "label": "全部作品"
+      },
+      "next": {
+        "href": "micarec.html",
+        "dir": "下一个项目 →",
+        "label": "MicaRec · 轻录屏"
+      },
+      "canonical": "https://weget.site/works/zhilian-erp.html"
     }
   ]
 }

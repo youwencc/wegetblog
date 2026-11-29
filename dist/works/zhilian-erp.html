@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    var t = localStorage.getItem("cy-theme");
+    if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<title>智联 ERP — 制造业管理系统功能演示 | 作品 | 电脑小百科</title>
+<meta name="description" content="智联 ERP 功能演示：覆盖销售、采购、生产、库存、财务与经营分析，支持审批流转、BOM 领料、库存预警和飞书 / 钉钉移动协同。">
+<meta name="keywords" content="智联 ERP, 销售 · 采购 · 生产, 库存预警 · BOM 领料, 财务与经营分析, 飞书 / 钉钉协同">
+<meta name="author" content="电脑小百科">
+<link rel="canonical" href="https://weget.site/works/zhilian-erp.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eff1ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="电脑小百科 · 技术笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="智联 ERP — 制造业管理系统功能演示 | 作品 | 电脑小百科">
+<meta property="og:description" content="智联 ERP 功能演示：覆盖销售、采购、生产、库存、财务与经营分析，支持审批流转、BOM 领料、库存预警和飞书 / 钉钉移动协同。">
+<meta property="og:url" content="https://weget.site/works/zhilian-erp.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="电脑小百科 · 技术笔记 RSS" href="https://weget.site/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121212'/%3E%3Crect x='12' y='12' width='18' height='18' fill='%237a9e85'/%3E%3Crect x='34' y='34' width='18' height='18' fill='%23eff1ec'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts.css?v=1795947853">
+<link rel="stylesheet" href="../assets/style.css?v=1795951289">
+<script src="../assets/main.js?v=1795945466" defer></script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "SoftwareApplication",
+            "@id": "https://weget.site/works/zhilian-erp.html#app",
+            "name": "智联 ERP",
+            "url": "https://weget.site/works/zhilian-erp.html",
+            "description": "智联 ERP 功能演示：覆盖销售、采购、生产、库存、财务与经营分析，支持审批流转、BOM 领料、库存预警和飞书 / 钉钉移动协同。",
+            "author": {
+                "@id": "https://weget.site/#person"
+            },
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "CNY"
+            },
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "softwareVersion": "演示"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首页",
+                    "item": "https://weget.site/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "作品",
+                    "item": "https://weget.site/works.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "智联 ERP",
+                    "item": "https://weget.site/works/zhilian-erp.html"
+                }
+            ]
+        }
+    ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" data-progress aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="aurora-orb" aria-hidden="true"></div>
+<div class="aurora-orb aurora-orb--2" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html" aria-label="电脑小百科的技术笔记，返回首页">
+      <span class="brand-name">电脑<span class="brand-accent">小百科</span></span>
+      <span class="brand-sep">/</span>
+      <span class="brand-meta">技术笔记</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../works.html" aria-current="page">作品</a>
+      <a href="../blog.html">博客</a>
+      <div class="nav-drop" data-nav-drop>
+        <a class="nav-drop-label" href="../wiki/ai-agent-wiki.html">知识库</a>
+        <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-label="展开知识库菜单"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <ul class="nav-drop-menu">
+          <li><a href="../wiki/ai-agent-wiki.html">Agent 智能体</a></li>
+          <li><a href="../wiki/git.html">Git 常用命令</a></li>
+          <li><a href="../wiki/architecture.html">架构选型</a></li>
+          <li><a href="../wiki/models.html">模型对比</a></li>
+        </ul>
+      </div>
+      <a href="https://soft.weget.site" target="_blank" rel="noopener">软件下载</a>
+      <a href="../about.html">关于</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题"></button>
+  </div>
+</header>
+<main id="main" class="work-page">
+  <div class="shell">
+    <nav class="breadcrumb" aria-label="面包屑" style="padding-top:30px">
+      <a href="../index.html">首页</a><span>/</span><a href="../works.html">作品</a><span>/</span><span aria-current="page">智联 ERP</span>
+    </nav>
+
+    <header class="post-head">
+      <p class="eyebrow">Works / Business · 2026 —</p>
+      <h1 class="post-title">智联 ERP</h1>
+            <p class="page-lede" style="margin-top:22px">面向电脑配件与整机制造业务的 ERP 功能演示。从销售订单到采购、生产、库存和财务，把审批与业务单据串在同一条流程里。</p>
+                  <p class="post-meta" style="margin-top:22px">
+                <span class="status status--wip">功能演示</span>
+                                <span>功能演示动画</span>
+                <span class="sep">/</span>        <span>制造业 ERP</span>
+                <span class="sep">/</span>        <span>销售 · 采购 · 生产 · 库存</span>
+                <span class="sep">/</span>        <span>财务分析 · 移动协同</span>
+              </p>
+          </header>
+
+        <section class="section section--spec" aria-label="项目参数">
+      <dl class="spec">
+                <div><dt>类型</dt><dd>制造业 ERP · 功能演示</dd></div>
+                <div><dt>模块</dt><dd>销售、采购、生产、库存、财务</dd></div>
+                <div><dt>协同</dt><dd>飞书 / 钉钉审批与消息提醒</dd></div>
+                <div><dt>状态</dt><dd>功能演示动画，界面与功能以实际版本为准</dd></div>
+              </dl>
+    </section>
+    
+    
+    <section class="section">
+      <article class="prose" data-prose>
+        <figure class="work-demo">
+        <div class="demo-stage">
+        <iframe src="../assets/demos/zhilian-erp/software-intro.html?v=1795971089" title="智联 ERP 功能演示" loading="lazy" allow="autoplay; fullscreen" allowfullscreen frameborder="0"></iframe>
+        <button class="demo-fs" type="button" aria-label="全屏演示" title="全屏">
+          <svg class="ic-expand" viewBox="0 0 16 16" fill="none"><path d="M2.5 6.5v-4h4M13.5 6.5v-4h-4M2.5 9.5v4h4M13.5 9.5v4h-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ic-exit" viewBox="0 0 16 16" fill="none"><path d="M6.5 2.5v4h-4M9.5 2.5v4h4M6.5 13.5v-4h-4M9.5 13.5v-4h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        </div>
+        <figcaption>功能演示动画：销售审批、生产领料、采购入库、库存预警、经营分析与移动协同，已接入循环背景乐。</figcaption>
+      </figure>
+
+      <h2 id="what">这是什么</h2>
+      <p>智联 ERP 是一套面向电脑配件与整机制造业务的管理系统演示，把销售、采购、生产、库存和财务放进同一套单据与审批流程里。</p>
+
+      <h2 id="features">功能</h2>
+      <ul>
+        <li><strong>销售与审批：</strong>订单提交、经理审批、状态回写，业务进展可追踪。</li>
+        <li><strong>生产管理：</strong>工单、BOM 领料、报工与操作留痕。</li>
+        <li><strong>采购与库存：</strong>采购申请、到货入库、安全库存预警与盘点调整。</li>
+        <li><strong>财务与分析：</strong>费用报销、收款冲减应收，以及出货、退货和毛利看板。</li>
+        <li><strong>权限与协同：</strong>角色权限、数据范围，以及飞书 / 钉钉手机审批。</li>
+      </ul>
+
+      <h2 id="status">状态</h2>
+      <p>当前为功能演示动画，已接入循环 BGM 与声音开启引导；界面和功能以实际版本为准。</p>      </article>
+    </section>
+
+    <section class="section">
+      <div class="split">
+        <div class="rail">
+          <h2 class="rail-title">相关</h2>
+          <p class="rail-note">Links</p>
+        </div>
+        <div>
+                    <nav class="post-nav" aria-label="项目翻页">
+                        <a href="jiuban-agent.html">
+              <span class="dir">← 上一个项目</span>
+              <span class="t">久伴 Agent 智能编辑器 · Desktop Coding Agent · 2026 —</span>
+            </a>
+                                    <a href="micarec.html">
+              <span class="dir">下一个项目 →</span>
+              <span class="t">MicaRec · 轻录屏 · Light Screen Recorder · 2026 —</span>
+            </a>
+                      </nav>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="shell footer-shell">
+  <nav class="main-menu" aria-label="站内导航">
+    <div class="menu-row">
+      <span class="menu-label">页面</span>
+      <div class="menu-links">
+        <a href="../index.html">首页</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="../about.html">关于</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="../blog.html">博客</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="../column.html">专栏</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="../works.html">作品</a>
+      </div>
+    </div>
+    <div class="menu-row">
+      <span class="menu-label">知识库</span>
+      <div class="menu-links">
+        <a href="../wiki/ai-agent-wiki.html">Agent 智能体</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="../wiki/git.html">Git 常用命令</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="../wiki/architecture.html">架构选型</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="../wiki/models.html">模型对比</a>
+      </div>
+    </div>
+    <div class="menu-row">
+      <span class="menu-label">更多</span>
+      <div class="menu-links">
+        <a href="https://soft.weget.site" target="_blank" rel="noopener">软件下载</a>
+        <span class="menu-sep" aria-hidden="true"></span>
+        <a href="https://github.com/youwencc" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+  <footer class="site-footer"><div class="footer-links">&copy; 2026 电脑小百科</div></footer>
+</div>
+</body>
+</html>
