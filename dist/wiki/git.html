@@ -14,7 +14,12 @@
 <meta name="description" content="一份写给中文开发者的 GitHub 入门知识库：Git 命令、GitHub Desktop、VS Code 集成、同步方案、冲突处理与常见问题。">
 <link href="assets/fonts/wiki-fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23176b4f'/%3E%3Cg fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Ccircle cx='10' cy='23' r='3'/%3E%3Ccircle cx='23' cy='12.5' r='3'/%3E%3Cpath d='M10 13v7M23 15.5c0 3.5-3.4 4.3-6.2 5-2.2.6-3.8 1-3.8 2'/%3E%3C/g%3E%3C/svg%3E">
-<link href="assets/fonts/wiki-fonts.css" rel="stylesheet">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eff1ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/wiki-shell.css?v=3">
+<script src="../assets/main.js" defer></script>
 <script src="assets/tailwind.browser.js"></script>
 <style>
   :root{
@@ -85,7 +90,7 @@
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   /* ---------- header ---------- */
-  .site-header{
+  .git-bar{
     position:sticky;top:0;z-index:60;height:var(--header-h);display:flex;align-items:center;gap:14px;
     padding:0 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
@@ -586,7 +591,7 @@
     .search-trigger svg{width:16px;height:16px}
   }
   @media (max-width:480px){
-    .site-header{padding:0 12px;gap:8px}
+    .git-bar{padding:0 12px;gap:8px}
     .brand-text b{font-size:14px}
     .gh-link{display:none}
     .card-grid{grid-template-columns:1fr}
@@ -601,7 +606,7 @@
     .terminal{font-size:9px}
   }
   @media print{
-    .site-header,.sidebar,.toc,.page-nav-wrap,.site-footer,.back-top,.read-progress,.hero-actions{display:none!important}
+    .git-bar,.sidebar,.toc,.page-nav-wrap,.site-footer,.back-top,.read-progress,.hero-actions{display:none!important}
     .shell{display:block}
     .doc-layout{display:block;padding:0;max-width:none}
     .page{display:none!important}
@@ -610,39 +615,42 @@
     .code{break-inside:avoid}
   }
 </style>
-<link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/wiki-shell.css?v=2">
 </head>
 <body class="wiki wiki--git">
-<header class="ws-header">
-  <div class="wrap">
-    <a class="ws-brand" href="../index.html"><b>电脑小百科</b><i>/</i><small>技术笔记</small></a>
-    <nav class="ws-nav" aria-label="主导航">
+<!-- 主站极光玻璃头（与主站页面同构，导航块发布时由后台设置重写） -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="aurora-orb" aria-hidden="true"></div>
+<div class="aurora-orb aurora-orb--2" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html" aria-label="电脑小百科的技术笔记，返回首页">
+      <span class="brand-name">电脑<span class="brand-accent">小百科</span></span>
+      <span class="brand-sep">/</span>
+      <span class="brand-meta">技术笔记</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
       <a href="../index.html">首页</a>
       <a href="../works.html">作品</a>
       <a href="../blog.html">博客</a>
-      <div class="ws-drop" data-ws-drop>
-        <a class="ws-drop-label" href="ai-agent-wiki.html">知识库</a>
-        <button class="ws-drop-toggle" type="button" aria-expanded="false" aria-label="展开知识库菜单"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <ul class="ws-drop-menu">
-          <li><a href="ai-agent-wiki.html">Agent 智能体</a></li>
-          <li><a href="git.html">Git 常用命令</a></li>
-          <li><a href="architecture.html">架构选型</a></li>
-          <li><a href="models.html">模型对比</a></li>
+      <div class="nav-drop" data-nav-drop>
+        <a class="nav-drop-label" href="../wiki/ai-agent-wiki.html">知识库</a>
+        <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-label="展开知识库菜单"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <ul class="nav-drop-menu">
+          <li><a href="../wiki/ai-agent-wiki.html">Agent 智能体</a></li>
+          <li><a href="../wiki/git.html">Git 常用命令</a></li>
+          <li><a href="../wiki/architecture.html">架构选型</a></li>
+          <li><a href="../wiki/models.html">模型对比</a></li>
         </ul>
       </div>
       <a href="https://soft.weget.site" target="_blank" rel="noopener">软件下载</a>
       <a href="../about.html">关于</a>
     </nav>
-    <button class="ws-theme" type="button" data-ws-theme aria-label="切换深浅色">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="1.4"/></svg>
-    </button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题"></button>
   </div>
 </header>
 <div class="read-progress" id="readProgress"></div>
 
-<header class="site-header">
+<header class="git-bar">
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录" aria-expanded="false">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
@@ -3699,16 +3707,7 @@ git reset --hard HEAD~1</code></pre>
   const THEME_KEY = "gitwiki:theme";
 
   /* ---------- theme ---------- */
-  try {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
-  } catch(e){}
-  $("#themeBtn")?.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem(THEME_KEY, next); } catch(e){}
-    toast(next === "dark" ? "已切换到深色模式" : "已切换到浅色模式");
-  });
+  /* 主题统一由主站头部按钮（cy-theme）管理，本页不再单独切换 */
 
   /* ---------- toast ---------- */
   let toastTimer;
@@ -4102,61 +4101,39 @@ git reset --hard HEAD~1</code></pre>
   onScroll();
 })();
 </script>
-<footer class="ws-footer">
-  <div class="wrap">
-    <div class="ws-wordmark"><b>电脑小百科</b><span>技术笔记 · Technical Notes</span></div>
-    <div class="ws-foot-grid">
-      <div>
-        <p class="ws-foot-name">技术笔记</p>
-        <p class="ws-foot-note">桌面软件、像素游戏，以及把东西做完的过程。更新不固定，写清楚了才发。</p>
-      </div>
-      <div>
-        <p class="ws-foot-label">目录</p>
-        <ul class="ws-foot-links">
-          <li><a href="../index.html">首页</a></li>
-          <li><a href="../works.html">作品</a></li>
-          <li><a href="../blog.html">博客</a></li>
-          <li><a href="../about.html">关于</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="ws-foot-label">联系</p>
-        <ul class="ws-foot-links">
-          <li><a href="mailto:2591735711@qq.com">邮箱</a></li>
-          <li><a href="https://github.com/youwencc" rel="me noopener" target="_blank">GitHub</a></li>
-          <li><a href="../feed.xml">RSS 订阅</a></li>
-        </ul>
+<!-- 主站玻璃页脚菜单 + 版权行（与主站页面同构） -->
+<div class="shell footer-shell">
+  <nav class="main-menu" aria-label="站内导航">
+    <div class="menu-row">
+      <span class="menu-label">页面</span>
+      <div class="menu-links">
+        <a href="../index.html">首页</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="../works.html">作品</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="../blog.html">博客</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="../column.html">专栏</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="../about.html">关于</a>
       </div>
     </div>
-    <div class="ws-colophon"><span>© 2021–2026 电脑小百科</span></div>
-  </div>
-</footer>
-<script>
-(function () {
-  var root = document.documentElement;
-  function setTheme(t, persist) {
-    root.setAttribute('data-theme', t);
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'dark' ? '#14130e' : '#f7f3e9');
-    if (persist) { try { localStorage.setItem('cy-theme', t); } catch (e) {} }
-  }
-  var btn = document.querySelector('[data-ws-theme]');
-  if (btn) btn.addEventListener('click', function () {
-    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
-  });
-  var drop = document.querySelector('[data-ws-drop]');
-  if (drop) {
-    var tg = drop.querySelector('.ws-drop-toggle');
-    tg.addEventListener('click', function (e) {
-      e.preventDefault();
-      var open = drop.classList.toggle('is-open');
-      tg.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!drop.contains(e.target)) { drop.classList.remove('is-open'); tg.setAttribute('aria-expanded', 'false'); }
-    });
-  }
-})();
-</script>
+    <div class="menu-row">
+      <span class="menu-label">知识库</span>
+      <div class="menu-links">
+        <a href="ai-agent-wiki.html">Agent 智能体</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="git.html">Git 常用命令</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="architecture.html">架构选型</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="models.html">模型对比</a>
+      </div>
+    </div>
+    <div class="menu-row">
+      <span class="menu-label">更多</span>
+      <div class="menu-links">
+        <a href="https://soft.weget.site" target="_blank" rel="noopener">软件下载 ↗</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="https://github.com/youwencc/" rel="me noopener" target="_blank">GitHub ↗</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="mailto:2591735711@qq.com">邮件</a><span class="menu-sep" aria-hidden="true"></span>
+        <a href="../feed.xml">RSS</a>
+      </div>
+    </div>
+  </nav>
+  <footer class="site-footer"><div class="footer-links">© 2026 电脑小百科</div></footer>
+</div>
 </body>
 </html>
