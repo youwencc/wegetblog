@@ -6,7 +6,7 @@
 
 ## 目录地图
 
-- `app/` → PHP 后端：`lib/` 按域平铺（bootstrap/content/settings/render/publish/install）、`templates/`、`assets/`（style.css、main.js、uploads/）；不放前台页面
+- `app/` → PHP 后端：`lib/` 按域平铺（bootstrap/content/settings/render/publish/install）、`templates/`、`assets/`（style.css、main.js、wiki-shell.css、demos/、uploads/）；不放前台页面
 - `app/config.php` → 本机数据库配置（模板 `app/config.example.php` 复制后填 db 段），已 gitignore 不入库
 - `app/content/` → `seed.json` 种子数据，`install.php` / `render-preview.php` 依赖
 - `app/storage/` → 预留空目录，全仓库无引用；勿往里放东西
@@ -48,7 +48,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - 文章正文 HTML：每个 `<h2>` 必须带 `id`（右侧目录自动生成）；作品「参数表」一行一条 `名称 | 内容`、「要点」每行一条（列表只展示前三条）。
 - 数据库迁移：改表结构改 `app/schema.sql` 并在 `app/lib/install.php` 加迁移分支，不写独立迁移脚本。
 - 内容复用通道：AI 写文章走 `tools/posts-import.php`（JSON 驱动），导出复用走 `tools/posts-export.php`。
-- 静态页资产版本：`app/lib/publish.php` 写盘时经 `inject_asset_versions()` 给 style.css/main.js/fonts.css 引用自动注入 mtime 版本号；wiki 4 页 HTML 不走此通道，`?v=` 手工维护。
+- 静态页资产版本：`app/lib/publish.php` 写盘时经 `inject_asset_versions()` 给 style.css/main.js/fonts.css 引用自动注入 mtime 版本号；不走此通道需手工 bump `?v=` 的还有 `dist/works/*.html` 里的作品演示 iframe 引用（demo 源在 `app/assets/demos/`，发布时复制进 `dist/assets/demos/`）。
 - 目录卫生：新文件先查上方目录地图，地图没覆盖时看相邻同类文件的归属，不堆仓库根；临时/验证脚本、日志、导出数据、中间产物一律进 `tmp/` 或 `ai_temp/`（均已 gitignore），收尾只交代这两目录之外的新增文件；构建产物只进 `dist/`（构建系统输出）；文件命名跟随既有风格（小写连字符），路径只用 ASCII；删除或移动文件时同步清理旧引用。
 
 ## 工作纪律
@@ -70,5 +70,6 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - 改 `app/assets/` 的 style.css/main.js 后，要 bump `dist/wiki/*.html` 引用里的 `?v=`（wiki 页版本号手工维护）：2026-11-29 线上 git/agent 页错位即因用户端 CDN 缓存了旧 CSS。
 - GitHub Pages 走 Fastly，assets 缓存 max-age=600：推送后 10 分钟内边缘节点新旧混搭属正常；本地复核需强刷（Ctrl+F5）。
 - wiki 页 CSS 加载顺序约定：git/agent 页 wiki-shell.css 在页内内联 style 之前、doc 型两页（architecture/models）在内联之后；改 wiki 页样式时先核对各页当前顺序，勿随意重排。
+- 主站页头模板改动（`app/lib/render.php`、`app/templates/static/*.html`）后必须跑 `php tools/publish.php` 重新生成 `dist/`，否则线上 HTML 仍是旧结构（2026-11-30 主题图标空白即此因）；wiki 4 页头部是主站模板的同构手工拷贝、发布管线不覆盖，主站头部结构变更时要手工同步到这 4 页。
 
-<!-- AGENTS.md 由 /init 更新于 2026-11-29 -->
+<!-- AGENTS.md 由 /init 更新于 2026-11-30 -->
