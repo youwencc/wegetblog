@@ -93,6 +93,9 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $id = (int) ($_POST['id'] ?? 0);
         [$ok, $message] = post_save($_POST, $id ?: null);
         flash($ok ? 'ok' : 'error', $message);
+        if ($ok) {
+            publish_after_save();
+        }
         redirect($ok ? 'admin.php' : 'admin.php?view=post&id=' . $id);
     }
 
@@ -101,7 +104,8 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $post = post_by_id($id);
         if ($post) {
             post_delete($id);
-            flash('ok', '已删除文章「' . $post['title'] . '」。记得重新生成一次静态站。');
+            flash('ok', '已删除文章「' . $post['title'] . '」。');
+            publish_after_save();
         }
         redirect('admin.php');
     }
@@ -110,6 +114,9 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $id = (int) ($_POST['id'] ?? 0);
         [$ok, $message] = work_save($_POST, $id ?: null);
         flash($ok ? 'ok' : 'error', $message);
+        if ($ok) {
+            publish_after_save();
+        }
         redirect($ok ? 'admin.php' : 'admin.php?view=work&id=' . $id);
     }
 
@@ -118,7 +125,8 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $work = work_by_id($id);
         if ($work) {
             work_delete($id);
-            flash('ok', '已删除作品「' . $work['title'] . '」。记得重新生成一次静态站。');
+            flash('ok', '已删除作品「' . $work['title'] . '」。');
+            publish_after_save();
         }
         redirect('admin.php');
     }
@@ -127,6 +135,9 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $id = (int) ($_POST['id'] ?? 0);
         [$ok, $message] = service_save($_POST, $id ?: null);
         flash($ok ? 'ok' : 'error', $message);
+        if ($ok) {
+            publish_after_save();
+        }
         redirect($ok ? 'admin.php?view=services' : 'admin.php?view=service&id=' . $id);
     }
 
@@ -135,7 +146,8 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $service = service_by_id($id);
         if ($service) {
             service_delete($id);
-            flash('ok', '已删除服务「' . $service['title'] . '」。记得重新生成一次静态站。');
+            flash('ok', '已删除服务「' . $service['title'] . '」。');
+            publish_after_save();
         }
         redirect('admin.php?view=services');
     }
@@ -144,6 +156,9 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $id = (int) ($_POST['id'] ?? 0);
         [$ok, $message] = service_category_save($_POST, $id ?: null);
         flash($ok ? 'ok' : 'error', $message);
+        if ($ok) {
+            publish_after_save();
+        }
         redirect($ok ? 'admin.php?view=service_categories' : 'admin.php?view=service_category&id=' . $id);
     }
 
@@ -152,7 +167,8 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $cat = service_category_by_id($id);
         if ($cat) {
             service_category_delete($id);
-            flash('ok', '已删除服务分类「' . $cat['name'] . '」，相关服务已变为未分类。记得重新生成一次静态站。');
+            flash('ok', '已删除服务分类「' . $cat['name'] . '」，相关服务已变为未分类。');
+            publish_after_save();
         }
         redirect('admin.php?view=service_categories');
     }
@@ -161,6 +177,9 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         $id = (int) ($_POST['id'] ?? 0);
         [$ok, $message] = category_save($_POST, $id ?: null);
         flash($ok ? 'ok' : 'error', $message);
+        if ($ok) {
+            publish_after_save();
+        }
         redirect($ok ? 'admin.php?view=categories' : 'admin.php?view=category&id=' . $id);
     }
 
@@ -170,6 +189,7 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         if ($category) {
             category_delete($id);
             flash('ok', '已删除分类「' . $category['name'] . '」，相关文章已变为未分类。');
+            publish_after_save();
         }
         redirect('admin.php?view=categories');
     }
@@ -239,6 +259,9 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
     if ($action === 'save_settings') {
         [$ok, $message] = settings_save_form($_POST);
         flash($ok ? 'ok' : 'error', $message);
+        if ($ok) {
+            publish_after_save();
+        }
         redirect('admin.php?view=settings');
     }
 
@@ -1156,7 +1179,7 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       </table>
     </div>
 
-    <p class="hint" style="margin-top:18px">收款码与客服号在「站点设置」里统一配置（微信 / 支付宝收款码、微信 / QQ 号），配置后重新生成静态站生效。</p>
+    <p class="hint" style="margin-top:18px">收款码与客服号在「站点设置」里统一配置（微信 / 支付宝收款码、微信 / QQ 号），保存后自动生成静态站生效。</p>
     <?php endif; ?>
 
   <?php elseif ($view === 'service_categories'): ?>

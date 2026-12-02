@@ -33,6 +33,8 @@ php tools/posts-export.php            # 文章导出 JSON（备份 / 复用）�
 php tools/render-preview.php .preview-dist        # 无数据库，用 seed.json 渲染预览站
 php tools/password.php "新密码"       # 生成后台密码哈希
 php tools/reset-password.php "新密码" "新用户名"   # 直接重置后台账号（写库）
+php tools/seed-services-dev.php        # 一次性脚本：上架 3 个开发类服务（写库，需数据库）
+php tools/seed-services-remote.php     # 一次性脚本：批量上架 10 个远程维护服务（写库，需数据库）
 node tools/extract-seed.mjs           # 从旧静态页提取种子（维护用）
 php -S 127.0.0.1:8080 -t public       # 本地后台 /admin.php
 php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
@@ -45,6 +47,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - 风格：PHP 文件 `declare(strict_types=1)`、4 空格缩进、函数 snake_case；`app/lib/` 平铺按域拆文件；前台 CSS/JS 各一个文件，不拆分、无构建。
 - 错误处理：保存类函数返回 `[bool, string]`（成败标志 + 用户可读消息）；唯一键冲突捕获 PDOException `23000` 转友好提示，其余错误原样带出。
 - 安全与内容：表单全走 CSRF 校验（`bootstrap.php`）；slug 限定 `[a-z0-9-]`；作品 `mark_key` 走白名单；后台密码 `password_hash`。
+- slug 约定：留空自动生成为「前缀 + 递增数字」（`slug_fallback()`，如 `svc-1`、`post-2`）；服务商品 slug 用简短英文缩写（如 `web-dev`、`blog-site`），封面文件名 `cov-{slug}.svg` 与 slug 对齐——改 slug 必须同步改封面文件名与两个 seed 脚本。
 - 文章正文 HTML：每个 `<h2>` 必须带 `id`（右侧目录自动生成）；作品「参数表」一行一条 `名称 | 内容`、「要点」每行一条（列表只展示前三条）。
 - 服务模块：表 `services`，后台「服务」视图管理；图片上传只收 `assets/uploads/services/` 相对路径（`service_image_path` 白名单）；收款码 / 客服号全局共用，存 settings `pay` 组与 contact；`migrate_nav_services()` 会在发布 / 进服务后台时给老库补「服务」导航项。
 - 数据库迁移：改表结构改 `app/schema.sql` 并在 `app/lib/install.php` 加迁移分支，不写独立迁移脚本。
@@ -55,7 +58,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 ## 工作纪律
 
 1. **先合并，再生成**：生成或更新 AGENTS.md 前，先读仓库已有的 AI 约定（`.cursor/rules/**`、`.cursorrules`、`CLAUDE.md`、`.github/copilot-instructions.md`、`.windsurfrules`、`GEMINI.md`），逐条保留后合并，不得整篇覆盖。冲突裁决顺序：用户当前指令 > 仓库既有约定 > 本模板，取舍写进文件。AGENTS.md 目标 ≤120 行，放不下的挪到 `docs/` 并在约定里留一行指针。
-2. **记录按改动面分档，一个自然日一个文件**：不写——问答、查资料、单文件小修（≤20 行且不需要重新构建）；追加——改动 2–5 个文件、或需要重编/多轮验证，写进 `docs/task/<YYYY-MM-DD>.md` 新增 `## 任务名` 小节；新开文件——当日文件已超 500 行，或跨 ≥3 个模块 / 会跨天，另建 `docs/task/<YYYY-MM-DD>-<任务名>.md`。程序自动生成的任务台账与上表同一判据，不另设数值门槛。
+2. **台账默认一天一个文件，防碎片**（2026-12-02 用户定规，替代「一律按任务名拆文件」的旧口径）：默认写进当日 `docs/task/<YYYY-MM-DD>.md` 追加 `## 任务名` 小节（任务名 = 一眼能看出做了什么的短语；字段规范见第 3 条）；仅当「当日文件已超 500 行 / 跨 ≥3 个模块的大专项 / 跨天持续」之一时才另建 `docs/task/<YYYY-MM-DD>-<任务名>.md`（文件名与 H1 均带任务名）。**不再为单个短任务新建独立文件**——同日多个小任务一律并入当日文件。不写——问答、查资料、单文件小修（≤20 行且不需要重新构建）。程序自动生成的任务台账与同一判据。**收尾必记台账**：凡触发「追加」档的任务，收尾前先写/补台账小节再宣布完成；状态必须落笔枚举（进行中/已完成/阻塞/废弃）——完成的必须过验证（命令 → 结果），进行中的写清剩余步骤。
 3. **记录只有六个字段**：状态、目标、改动、验证、遗留、风险。顺序固定，缺项写「无」。状态用枚举：进行中 / 已完成 / 阻塞 / 废弃（原因放括号）。「改动」一行一个文件，写清路径与做了什么。
 4. **收尾交三样证据**：命令 `→` 结果（错误数 / 通过数 / 耗时）；构建给产物路径与时间戳；UI 给截图绝对路径。没跑就写「未跑」，不写「应该没问题」。临时/验证产物放 `ai_temp/`（约定的 AI 临时目录，可随时整目录清空，无需逐个交代）；要长期保留的结果移出该目录放进正式位置，并在收尾说明去处。
 5. **踩过的环境坑写回约定**：内存与并发上限、端口占用、只读与生成目录、代理镜像、日志落点等环境事实，一条一行写进对应小节（构建类坑归构建小节，其余归「注意事项」），只写踩过的，不写通用最佳实践；日志等中间产物不落仓库根目录，合法落点由项目在约定中写明。
@@ -66,7 +69,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - `dist/` 故意不进 .gitignore：它是 Pages 唯一部署源，别把它加进忽略规则，也别手改。
 - 本地预览要同时起两个内置服务器：8080 挂 `public/`（后台）、8081 挂 `dist/`（前台）；无数据库时只跑 `tools/render-preview.php`。
 - 内容改动只在数据库与 `dist/` 生效；`posts/`、`intro/` 是旧版留档，别往里加新文章。
-- 删除内容后需重新生成一次静态站；发布后需手动 commit + push（不走自动部署管线）。
+- 后台保存 / 删除内容后自动重新生成静态站（`app/lib/publish.php` 的 `publish_after_save()`，只挂后台 Web 动作，CLI 工具不触发）；上线仍需手动 commit + push（不走自动部署管线）。
 - `tools/posts-import.php` 首参是 JSON 文件路径（相对仓库根），传目录会退出码 1；导入成功才自动发布，失败只入库不发布。
 - 改 `app/assets/` 的 style.css/main.js 后，要 bump `dist/wiki/*.html` 引用里的 `?v=`（wiki 页版本号手工维护）：2026-11-29 线上 git/agent 页错位即因用户端 CDN 缓存了旧 CSS。
 - GitHub Pages 走 Fastly，assets 缓存 max-age=600：推送后 10 分钟内边缘节点新旧混搭属正常；本地复核需强刷（Ctrl+F5）。
@@ -75,4 +78,4 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - 本机 `tools/selftest.php` 会 `DELETE` posts / works 后重灌 seed，config.php 若指向真实库（wegetblog）会真清数据——跑之前先确认库指向，2026-12-02 曾误跑，靠 `tmp/seed.before-erp.json` 与 dist 复核才确认无损失。
 - `settings_save_form()` 是全字段覆盖式设计：只传部分字段会把 nav/footer/logbook/seo/contact 清空——CLI/测试调它必须传全量字段；站点设置的原始值可从清空前发布的 dist 页面逆向（nav→页头 nav、footer→main-menu、logbook→首页 Logbook 段、contact→about 页 mailto/github）。
 
-<!-- AGENTS.md 由 /init 更新于 2026-11-30 -->
+<!-- AGENTS.md 由 /init 更新于 2026-12-02 -->
