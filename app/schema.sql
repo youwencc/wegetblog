@@ -75,6 +75,37 @@ CREATE TABLE IF NOT EXISTS works (
   KEY idx_works_order (is_published, sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS service_categories (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name          VARCHAR(60)  NOT NULL,
+  slug          VARCHAR(80)  NOT NULL,
+  description   VARCHAR(400) NOT NULL DEFAULT '',
+  sort_order    INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_service_categories_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS services (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slug          VARCHAR(120) NOT NULL,
+  title         VARCHAR(200) NOT NULL,
+  summary       VARCHAR(400) NOT NULL DEFAULT '',
+  price         VARCHAR(60)  NOT NULL DEFAULT '',
+  price_note    VARCHAR(120) NOT NULL DEFAULT '',
+  cover_image   VARCHAR(255) NOT NULL DEFAULT '',
+  cover_text    VARCHAR(40)  NOT NULL DEFAULT '',  -- 无封面图时卡片显示的预设文字（2~6 字概括服务）
+  category_id   INT UNSIGNED NOT NULL DEFAULT 0,    -- 服务分类，0=未分类
+  gallery       TEXT NULL,              -- JSON: ["assets/uploads/services/xxx.jpg", ...]
+  body_html     MEDIUMTEXT NOT NULL,
+  sort_order    INT NOT NULL DEFAULT 0,
+  is_published  TINYINT(1) NOT NULL DEFAULT 1,
+  created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_services_slug (slug),
+  KEY idx_services_order (is_published, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS memos (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   title       VARCHAR(120) NOT NULL DEFAULT '',

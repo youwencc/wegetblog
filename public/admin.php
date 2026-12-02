@@ -40,7 +40,7 @@ if ($action === 'logout' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('admin.php');
 }
 
-/* 作品图片上传：返回 JSON，编辑器里直接插入或设为封面 */
+/* 作品/服务图片上传：返回 JSON，编辑器里直接插入或设为封面。dir 只接受白名单目录 */
 if ($action === 'upload_image') {
     require_login();
     check_csrf();
@@ -57,7 +57,8 @@ if ($action === 'upload_image') {
     if ($ext === '') {
         json_out(['ok' => false, 'error' => '只支持 JPG / PNG / GIF / WebP 图片。'], 400);
     }
-    $dir = CY_APP . '/assets/uploads/works';
+    $dirName = in_array(get_str('dir', 20), ['works', 'services'], true) ? get_str('dir', 20) : 'works';
+    $dir = CY_APP . '/assets/uploads/' . $dirName;
     if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
         json_out(['ok' => false, 'error' => '无法创建上传目录，请检查 app/assets 的写权限。'], 500);
     }
@@ -66,7 +67,7 @@ if ($action === 'upload_image') {
     if (!move_uploaded_file($file['tmp_name'], $target)) {
         json_out(['ok' => false, 'error' => '保存文件失败。'], 500);
     }
-    $rel = 'assets/uploads/works/' . $name;
+    $rel = 'assets/uploads/' . $dirName . '/' . $name;
     // 顺手复制到 dist，后台预览能立刻看到；正式发布时还会再复制一次
     try {
         $distFile = dist_path($rel);
@@ -120,6 +121,40 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
             flash('ok', '已删除作品「' . $work['title'] . '」。记得重新生成一次静态站。');
         }
         redirect('admin.php');
+    }
+
+    if ($action === 'save_service') {
+        $id = (int) ($_POST['id'] ?? 0);
+        [$ok, $message] = service_save($_POST, $id ?: null);
+        flash($ok ? 'ok' : 'error', $message);
+        redirect($ok ? 'admin.php?view=services' : 'admin.php?view=service&id=' . $id);
+    }
+
+    if ($action === 'delete_service') {
+        $id = (int) ($_POST['id'] ?? 0);
+        $service = service_by_id($id);
+        if ($service) {
+            service_delete($id);
+            flash('ok', '已删除服务「' . $service['title'] . '」。记得重新生成一次静态站。');
+        }
+        redirect('admin.php?view=services');
+    }
+
+    if ($action === 'save_service_category') {
+        $id = (int) ($_POST['id'] ?? 0);
+        [$ok, $message] = service_category_save($_POST, $id ?: null);
+        flash($ok ? 'ok' : 'error', $message);
+        redirect($ok ? 'admin.php?view=service_categories' : 'admin.php?view=service_category&id=' . $id);
+    }
+
+    if ($action === 'delete_service_category') {
+        $id = (int) ($_POST['id'] ?? 0);
+        $cat = service_category_by_id($id);
+        if ($cat) {
+            service_category_delete($id);
+            flash('ok', '已删除服务分类「' . $cat['name'] . '」，相关服务已变为未分类。记得重新生成一次静态站。');
+        }
+        redirect('admin.php?view=service_categories');
     }
 
     if ($action === 'save_category') {
@@ -233,8 +268,8 @@ if ($action !== '' && $action !== 'login' && $action !== 'logout') {
         try {
             $stats = publish_site();
             start_session();
-            flash('ok', sprintf('静态站已生成：%d 个页面（%d 篇文章、%d 个作品），输出到 %s。接下来同步到 GitHub 即可。',
-                $stats['pages'], $stats['posts'], $stats['works'], $stats['dist']));
+            flash('ok', sprintf('静态站已生成：%d 个页面（%d 篇文章、%d 个作品、%d 个服务），输出到 %s。接下来同步到 GitHub 即可。',
+                $stats['pages'], $stats['posts'], $stats['works'], $stats['services'] ?? 0, $stats['dist']));
         } catch (Throwable $e) {
             start_session();
             flash('error', '生成失败：' . $e->getMessage());
@@ -249,11 +284,15 @@ $flash = take_flash();
 $dbError = null;
 $postEdit = null;
 $workEdit = null;
+$serviceEdit = null;
+$serviceCatEdit = null;
 $categoryEdit = null;
 $memoEdit = null;
 $allPosts = [];
 $allWorks = [];
+$allServices = [];
 $allCategories = [];
+$allServiceCategories = [];
 $allMemos = [];
 $pinnedMemos = [];
 $memoStats = ['total' => 0, 'pinned' => 0];
@@ -270,6 +309,20 @@ if ($loggedIn) {
             $id = (int) get_str('id');
             $workEdit = $id ? work_by_id($id) : null;
         }
+        if ($view === 'service') {
+            $id = (int) get_str('id');
+            $serviceEdit = $id ? service_by_id($id) : null;
+        }
+        if ($view === 'service_category') {
+            $id = (int) get_str('id');
+            $serviceCatEdit = $id ? service_category_by_id($id) : null;
+        }
+        if ($view === 'services' || $view === 'service' || $view === 'service_categories') {
+            // 服务表是后加的：进服务页时给老库补一次迁移，导航里也补「服务」项
+            require_once __DIR__ . '/../app/lib/install.php';
+            migrate_services();
+            migrate_nav_services();
+        }
         if ($view === 'category') {
             $id = (int) get_str('id');
             $categoryEdit = $id ? category_by_id($id) : null;
@@ -282,6 +335,13 @@ if ($loggedIn) {
         }
         $allPosts = posts('all');
         $allWorks = works('all');
+        try {
+            $allServices = services('all');
+            $allServiceCategories = service_categories();
+        } catch (Throwable $e) {
+            $allServices = []; // services 表还没迁移时列表页置空
+            $allServiceCategories = [];
+        }
         $allCategories = categories();
         $stats = site_stats();
         $settings = settings_all();
@@ -580,6 +640,8 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       <a class="<?= $view === 'dashboard' ? 'on' : '' ?>" href="admin.php">概览</a>
       <a class="<?= $view === 'post' ? 'on' : '' ?>" href="admin.php#posts">文章</a>
       <a class="<?= $view === 'work' ? 'on' : '' ?>" href="admin.php#works">作品</a>
+      <a class="<?= in_array($view, ['services', 'service'], true) ? 'on' : '' ?>" href="admin.php?view=services">服务</a>
+      <a class="<?= in_array($view, ['service_categories', 'service_category'], true) ? 'on' : '' ?>" href="admin.php?view=service_categories">服务分类</a>
       <a class="<?= $view === 'categories' || $view === 'category' ? 'on' : '' ?>" href="admin.php?view=categories">分类</a>
       <a class="<?= $view === 'memos' || $view === 'memo' ? 'on' : '' ?>" href="admin.php?view=memos">备忘录</a>
       <a class="<?= $view === 'settings' ? 'on' : '' ?>" href="admin.php?view=settings">站点设置</a>
@@ -635,8 +697,8 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
           <input type="text" name="title" value="<?= h($p['title'] ?? '') ?>" required maxlength="200">
         </div>
         <div>
-          <label>slug <span>（URL，小写字母/数字/连字符）</span></label>
-          <input type="text" name="slug" value="<?= h($p['slug'] ?? '') ?>" required pattern="[a-z0-9][a-z0-9\-]{0,119}">
+          <label>slug <span>（URL，小写字母/数字/连字符；填标题时按拼音自动生成，可手动改）</span></label>
+          <input type="text" name="slug" value="<?= h($p['slug'] ?? '') ?>" pattern="[a-z0-9][a-z0-9\-]{0,119}" placeholder="留空自动生成">
         </div>
         <div>
           <label>SEO 标题</label>
@@ -719,8 +781,8 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
           <input type="text" name="title" value="<?= h($w['title'] ?? '') ?>" required>
         </div>
         <div>
-          <label>slug</label>
-          <input type="text" name="slug" value="<?= h($w['slug'] ?? '') ?>" required pattern="[a-z0-9][a-z0-9\-]{0,119}">
+          <label>slug <span>（填标题时按拼音自动生成，可手动改）</span></label>
+          <input type="text" name="slug" value="<?= h($w['slug'] ?? '') ?>" pattern="[a-z0-9][a-z0-9\-]{0,119}" placeholder="留空自动生成">
         </div>
         <div>
           <label>英文名 / 副标题</label>
@@ -885,6 +947,281 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       form.appendChild(status);
     })();
     </script>
+
+  <?php elseif ($view === 'services' || $view === 'service'): ?>
+    <?php if ($view === 'service'): $s = $serviceEdit; ?>
+    <h1><?= $s ? '编辑服务' : '新建服务' ?></h1>
+    <p class="sub">服务列表是 4x4 缩略图卡片，点卡片进详情页；详情页有图集、价格和「购买服务」按钮（弹收款码）。</p>
+    <form method="post" action="admin.php?action=save_service" class="card">
+      <?= csrf_field() ?>
+      <input type="hidden" name="id" value="<?= (int) ($s['id'] ?? 0) ?>">
+      <div class="grid2">
+        <div>
+          <label>服务名</label>
+          <input type="text" name="title" value="<?= h($s['title'] ?? '') ?>" required>
+        </div>
+        <div>
+          <label>slug <span>（填标题时按拼音自动生成，可手动改）</span></label>
+          <input type="text" name="slug" value="<?= h($s['slug'] ?? '') ?>" pattern="[a-z0-9][a-z0-9\-]{0,119}" placeholder="留空自动生成">
+        </div>
+        <div>
+          <label>价格 <span>（填数字自动加 ¥，如 199；面议等文字按原样显示）</span></label>
+          <input type="text" name="price" value="<?= h($s['price'] ?? '') ?>" maxlength="60" placeholder="199">
+        </div>
+        <div>
+          <label>价格备注 <span>（如「每次 / 每项目 / 起」）</span></label>
+          <input type="text" name="price_note" value="<?= h($s['price_note'] ?? '') ?>" maxlength="120">
+        </div>
+        <div>
+          <label>服务分类 <span>（前台列表可按分类筛选）</span></label>
+          <select name="category_id">
+            <option value="0">未分类</option>
+            <?php foreach ($allServiceCategories as $c): ?>
+            <option value="<?= (int) $c['id'] ?>" <?= (int) ($s['category_id'] ?? 0) === (int) $c['id'] ? 'selected' : '' ?>><?= h($c['name']) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <div>
+          <label>一句话简介 <span>（列表卡片展示）</span></label>
+          <input type="text" name="summary" value="<?= h($s['summary'] ?? '') ?>" maxlength="400">
+        </div>
+        <div>
+          <label>排序 <span>（越大越靠前，新服务默认在最前）</span></label>
+          <input type="number" name="sort_order" value="<?= (int) ($s['sort_order'] ?? service_next_order()) ?>">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>缩略图 <span>（列表 4x4 卡片展示，建议 4:3 横图）</span></label>
+          <input type="hidden" name="cover_image" id="svcCoverPath" value="<?= h($s['cover_image'] ?? '') ?>">
+          <div class="row">
+            <input type="file" id="svcCoverFile" accept="image/jpeg,image/png,image/gif,image/webp" style="width:auto">
+            <button class="btn btn--ghost small" type="button" id="svcCoverClear">移除</button>
+          </div>
+          <div id="svcCoverPreview" style="margin-top:10px">
+            <?php if (!empty($s['cover_image'])): ?>
+            <img src="/<?= h($s['cover_image']) ?>" alt="" style="max-width:240px;border:1px solid var(--line);display:block">
+            <?php endif; ?>
+          </div>
+          <p class="hint">图片存在 <code>app/assets/uploads/services</code>，发布时随 assets 复制进 dist。</p>
+          <label>预设封面文字 <span>（未上传缩略图时卡片显示；2~6 字概括服务内容，留空自动取标题前四字）</span></label>
+          <input type="text" name="cover_text" value="<?= h($s['cover_text'] ?? '') ?>" maxlength="12" placeholder="如：蓝屏修复">
+        </div>
+        <div>
+          <label>详情图集 <span>（详情页主图 + 缩略图条，可多张）</span></label>
+          <input type="hidden" name="gallery" id="svcGalleryPaths" value="<?= h(implode(',', $s['gallery'] ?? [])) ?>">
+          <div class="media-box">
+            <input type="file" id="svcGalleryFile" multiple accept="image/jpeg,image/png,image/gif,image/webp">
+          </div>
+          <div id="svcGalleryPreview" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+            <?php foreach (($s['gallery'] ?? []) as $g): ?>
+            <span class="svc-gal-item" data-path="<?= h($g) ?>"><img src="/<?= h($g) ?>" alt="" style="width:88px;height:66px;object-fit:cover;border:1px solid var(--line);display:block"><button type="button" class="btn btn--ghost small" style="margin-top:4px">移除</button></span>
+            <?php endforeach; ?>
+          </div>
+          <p class="hint">可一次选多张，上传后追加到图集；第一张缩略图未上传时会作为详情页主图兜底。</p>
+        </div>
+      </div>
+
+      <label>服务详情 <span>（所见即所得，写交付内容、范围、流程）</span></label>
+      <textarea class="code" name="body_html" data-rte required spellcheck="false"><?= h($s['body_html'] ?? '') ?></textarea>
+      <div class="bar">
+        <div class="row">
+          <button class="btn" type="submit">保存服务</button>
+          <a class="btn btn--ghost" href="admin.php?view=services">取消</a>
+          <label style="margin:0;display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" name="is_published" value="1" <?= !empty($s['is_published']) || !$s ? 'checked' : '' ?>> 前台显示</label>
+        </div>
+        <?php if (!empty($s['slug'])): ?>
+        <a class="small" href="<?= h(cfg('site.base_url') . '/services/' . $s['slug'] . '.html') ?>" target="_blank" rel="noopener">查看线上页面 ↗</a>
+        <?php endif; ?>
+      </div>
+    </form>
+
+    <script>
+    (function () {
+      var form = document.querySelector('form[action="admin.php?action=save_service"]');
+      if (!form) return;
+      var csrf = form.querySelector('input[name="_csrf"]').value;
+      var coverPath = document.getElementById('svcCoverPath');
+      var coverPreview = document.getElementById('svcCoverPreview');
+      var galleryPaths = document.getElementById('svcGalleryPaths');
+      var galleryPreview = document.getElementById('svcGalleryPreview');
+      var status = document.createElement('p');
+      status.className = 'hint';
+      status.style.marginTop = '8px';
+
+      function upload(file, dir) {
+        var fd = new FormData();
+        fd.append('file', file);
+        fd.append('_csrf', csrf);
+        return fetch('admin.php?action=upload_image&dir=' + dir, { method: 'POST', body: fd })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (!d.ok) throw new Error(d.error || '上传失败'); return d; });
+      }
+
+      function syncGallery() {
+        var paths = [];
+        galleryPreview.querySelectorAll('.svc-gal-item').forEach(function (item) {
+          paths.push(item.getAttribute('data-path'));
+        });
+        galleryPaths.value = paths.join(',');
+      }
+
+      document.getElementById('svcCoverFile').addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        status.textContent = '缩略图上传中…';
+        upload(file, 'services').then(function (d) {
+          coverPath.value = d.path;
+          coverPreview.innerHTML = '<img src="' + d.url + '" alt="" style="max-width:240px;border:1px solid var(--line);display:block">';
+          status.textContent = '缩略图已上传：' + d.path;
+        }).catch(function (err) { status.textContent = err.message; });
+      });
+
+      document.getElementById('svcCoverClear').addEventListener('click', function () {
+        coverPath.value = '';
+        coverPreview.innerHTML = '';
+        status.textContent = '缩略图已移除，保存后生效。';
+      });
+
+      document.getElementById('svcGalleryFile').addEventListener('change', function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        if (!files.length) return;
+        var chain = Promise.resolve();
+        files.forEach(function (file) {
+          chain = chain.then(function () {
+            status.textContent = '图集上传中：' + file.name;
+            return upload(file, 'services').then(function (d) {
+              var item = document.createElement('span');
+              item.className = 'svc-gal-item';
+              item.setAttribute('data-path', d.path);
+              item.innerHTML = '<img src="' + d.url + '" alt="" style="width:88px;height:66px;object-fit:cover;border:1px solid var(--line);display:block"><button type="button" class="btn btn--ghost small" style="margin-top:4px">移除</button>';
+              galleryPreview.appendChild(item);
+              syncGallery();
+            });
+          });
+        });
+        chain.then(function () { status.textContent = '图集已更新，记得保存。'; })
+             .catch(function (err) { status.textContent = err.message; });
+      });
+
+      galleryPreview.addEventListener('click', function (e) {
+        var btn = e.target.closest('.svc-gal-item button');
+        if (!btn) return;
+        btn.closest('.svc-gal-item').remove();
+        syncGallery();
+        status.textContent = '图集已移除一张，记得保存。';
+      });
+
+      form.appendChild(status);
+    })();
+    </script>
+
+    <?php else: /* view=services：列表 + 收款设置 */ ?>
+    <h1>服务</h1>
+    <p class="sub">4x4 卡片列表 + 商品详情页。收款码与客服号全局共用，在下方「收款与客服」里配置。</p>
+    <div class="bar" style="margin-bottom:18px">
+      <a class="btn" href="admin.php?view=service">新建服务</a>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>服务</th><th>分类</th><th>slug</th><th>价格</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+        <?php if (!$allServices): ?>
+        <tr><td colspan="7">还没有服务，点右上「新建服务」添加。</td></tr>
+        <?php endif; ?>
+        <?php $svcCatNames = [];
+        foreach ($allServiceCategories as $c) {
+            $svcCatNames[(int) $c['id']] = $c['name'];
+        } ?>
+        <?php foreach ($allServices as $svc): ?>
+        <tr>
+          <td><b><?= h($svc['title']) ?></b></td>
+          <td><?= h($svcCatNames[(int) ($svc['category_id'] ?? 0)] ?? '未分类') ?></td>
+          <td><code><?= h($svc['slug']) ?></code></td>
+          <td><?= h(service_price_text((string) $svc['price']) ?: '—') ?></td>
+          <td><?= (int) $svc['sort_order'] ?></td>
+          <td><?= !empty($svc['is_published']) ? '前台显示' : '隐藏' ?></td>
+          <td class="row">
+            <a class="btn btn--ghost small" href="admin.php?view=service&amp;id=<?= (int) $svc['id'] ?>">编辑</a>
+            <form method="post" action="admin.php?action=delete_service" onsubmit="return confirm('删除服务「<?= h($svc['title']) ?>」？')">
+              <?= csrf_field() ?>
+              <input type="hidden" name="id" value="<?= (int) $svc['id'] ?>">
+              <button class="btn btn--ghost small" type="submit">删除</button>
+            </form>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="hint" style="margin-top:18px">收款码与客服号在「站点设置」里统一配置（微信 / 支付宝收款码、微信 / QQ 号），配置后重新生成静态站生效。</p>
+    <?php endif; ?>
+
+  <?php elseif ($view === 'service_categories'): ?>
+    <h1>服务分类</h1>
+    <p class="sub">服务分类用于前台服务列表的筛选标签。删除分类不会删除服务，只会把服务变成未分类。</p>
+    <div class="bar" style="margin-top:0">
+      <span class="hint">共 <?= count($allServiceCategories) ?> 个分类</span>
+      <a class="btn btn--ghost small" href="admin.php?view=service_category">新建分类</a>
+    </div>
+    <div class="card" style="padding:0">
+      <table>
+        <thead><tr><th>名称</th><th>slug</th><th>描述</th><th>服务</th><th>排序</th><th></th></tr></thead>
+        <tbody>
+        <?php foreach ($allServiceCategories as $c): ?>
+          <tr>
+            <td><strong><?= h($c['name']) ?></strong></td>
+            <td><span class="slug"><?= h($c['slug']) ?></span></td>
+            <td><?= h($c['description']) ?></td>
+            <td><?= (int) $c['service_count'] ?> 个</td>
+            <td><?= (int) $c['sort_order'] ?></td>
+            <td class="form-actions">
+              <a class="btn btn--ghost small" href="admin.php?view=service_category&amp;id=<?= (int) $c['id'] ?>">编辑</a>
+              <form class="inline" method="post" action="admin.php?action=delete_service_category" onsubmit="return confirm('确定删除这个服务分类？服务不会被删除，会变成未分类。')">
+                <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
+                <button class="btn btn--danger small" type="submit">删除</button>
+              </form>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+        <?php if (!$allServiceCategories): ?>
+          <tr><td colspan="6" class="hint">还没有服务分类，点右上角新建一个。</td></tr>
+        <?php endif; ?>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer">前台服务列表顶部会按这里的分类生成筛选标签。</div>
+
+  <?php elseif ($view === 'service_category'): ?>
+    <?php $svcCat = $serviceCatEdit; ?>
+    <h1><?= $svcCat ? '编辑服务分类' : '新建服务分类' ?></h1>
+    <p class="sub">slug 留空会自动生成。</p>
+    <form method="post" action="admin.php?action=save_service_category" class="card">
+      <?= csrf_field() ?>
+      <input type="hidden" name="id" value="<?= (int) ($svcCat['id'] ?? 0) ?>">
+      <div class="grid2">
+        <div>
+          <label>分类名</label>
+          <input type="text" name="name" value="<?= h($svcCat['name'] ?? '') ?>" required maxlength="60">
+        </div>
+        <div>
+          <label>slug <span>（留空自动生成）</span></label>
+          <input type="text" name="slug" value="<?= h($svcCat['slug'] ?? '') ?>" pattern="[a-z0-9][a-z0-9\-]{0,79}" placeholder="自动生成">
+        </div>
+      </div>
+      <label>描述 <span>（可留空，用于后台识别）</span></label>
+      <input type="text" name="description" value="<?= h($svcCat['description'] ?? '') ?>" maxlength="400">
+      <label>排序 <span>（越小越前，决定前台筛选标签顺序）</span></label>
+      <input type="number" name="sort_order" value="<?= (int) ($svcCat['sort_order'] ?? 0) ?>">
+      <div class="bar">
+        <div class="row">
+          <button class="btn" type="submit">保存分类</button>
+          <a class="btn btn--ghost" href="admin.php?view=service_categories">取消</a>
+        </div>
+      </div>
+    </form>
 
   <?php elseif ($view === 'memos' || $view === 'memo'): ?>
     <?php $isEditing = !empty($memoEdit); ?>
@@ -1078,6 +1415,42 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       <label>其他联系链接 <span>（每行：标签 | 链接，可留空）</span></label>
       <textarea name="contact_extra" rows="3" spellcheck="false"><?php foreach (($settings['contact']['extra'] ?? []) as $item): ?><?= h(($item['label'] ?? '') . ' | ' . ($item['url'] ?? '')) . "\n" ?><?php endforeach; ?></textarea>
 
+      <h2 style="margin-top:28px">收款码 <span>（服务购买弹窗用，全站统一）</span></h2>
+      <p class="hint">服务详情页「购买服务」按钮弹出，微信 / 支付宝各一张；建议正方形截图，存 <code>app/assets/uploads/services</code>。微信 / QQ 客服号用上方「联系方式」里的值。</p>
+      <?php $paySettings = settings_pay(); ?>
+      <div class="grid3">
+        <div>
+          <label>微信收款码</label>
+          <input type="hidden" name="pay_qr_wechat" id="payWechatPath" value="<?= h($paySettings['qr_wechat']) ?>">
+          <div class="row">
+            <input type="file" id="payWechatFile" accept="image/jpeg,image/png,image/webp" style="width:auto">
+            <button class="btn btn--ghost small" type="button" id="payWechatClear">移除</button>
+          </div>
+          <div id="payWechatPreview" style="margin-top:10px">
+            <?php if ($paySettings['qr_wechat'] !== ''): ?>
+            <img src="/<?= h($paySettings['qr_wechat']) ?>" alt="" style="max-width:160px;border:1px solid var(--line);display:block">
+            <?php endif; ?>
+          </div>
+        </div>
+        <div>
+          <label>支付宝收款码</label>
+          <input type="hidden" name="pay_qr_alipay" id="payAlipayPath" value="<?= h($paySettings['qr_alipay']) ?>">
+          <div class="row">
+            <input type="file" id="payAlipayFile" accept="image/jpeg,image/png,image/webp" style="width:auto">
+            <button class="btn btn--ghost small" type="button" id="payAlipayClear">移除</button>
+          </div>
+          <div id="payAlipayPreview" style="margin-top:10px">
+            <?php if ($paySettings['qr_alipay'] !== ''): ?>
+            <img src="/<?= h($paySettings['qr_alipay']) ?>" alt="" style="max-width:160px;border:1px solid var(--line);display:block">
+            <?php endif; ?>
+          </div>
+        </div>
+        <div>
+          <label>付款说明 <span>（弹窗里收款码下方的文字）</span></label>
+          <textarea name="pay_note" rows="4"><?= h($paySettings['note']) ?></textarea>
+        </div>
+      </div>
+
       <h2 style="margin-top:28px">页脚</h2>
       <div class="grid2">
         <div>
@@ -1143,6 +1516,52 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       </div>
     </form>
 
+    <script>
+    /* 站点设置里的收款码上传：选图即传到 services 目录并把路径填进隐藏字段 */
+    (function () {
+      var form = document.querySelector('form[action="admin.php?action=save_settings"]');
+      if (!form) return;
+      var csrf = form.querySelector('input[name="_csrf"]').value;
+      var status = document.createElement('p');
+      status.className = 'hint';
+      status.style.marginTop = '8px';
+
+      function bind(fileId, pathId, previewId, label) {
+        var file = document.getElementById(fileId);
+        var path = document.getElementById(pathId);
+        var preview = document.getElementById(previewId);
+        if (!file || !path || !preview) return;
+        file.addEventListener('change', function (e) {
+          var f = e.target.files[0];
+          if (!f) return;
+          status.textContent = label + '上传中…';
+          var fd = new FormData();
+          fd.append('file', f);
+          fd.append('_csrf', csrf);
+          fetch('admin.php?action=upload_image&dir=services', { method: 'POST', body: fd })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (!d.ok) throw new Error(d.error || '上传失败');
+              path.value = d.path;
+              preview.innerHTML = '<img src="' + d.url + '" alt="" style="max-width:160px;border:1px solid var(--line);display:block">';
+              status.textContent = label + '已上传：' + d.path + '，记得保存设置。';
+            })
+            .catch(function (err) { status.textContent = err.message; });
+        });
+        var clearBtn = document.getElementById(pathId.replace('Path', 'Clear'));
+        if (clearBtn) clearBtn.addEventListener('click', function () {
+          path.value = '';
+          preview.innerHTML = '';
+          status.textContent = label + '已移除，保存设置后生效。';
+        });
+      }
+
+      bind('payWechatFile', 'payWechatPath', 'payWechatPreview', '微信收款码');
+      bind('payAlipayFile', 'payAlipayPath', 'payAlipayPreview', '支付宝收款码');
+      form.appendChild(status);
+    })();
+    </script>
+
   <?php else: ?>
     <h1>内容管理</h1>
     <p class="sub">文章和作品都存在 MySQL 里。改完点「生成静态站」，再把 <code>dist/</code> 同步到 GitHub Pages。</p>
@@ -1153,6 +1572,7 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
           <div><b><?= (int) $stats['posts'] ?></b>已发布文章</div>
           <div><b><?= (int) $stats['drafts'] ?></b>草稿</div>
           <div><b><?= (int) $stats['works'] ?></b>作品</div>
+          <div><b><?= (int) ($stats['services'] ?? 0) ?></b>服务</div>
           <div><b><?= (int) ($stats['categories'] ?? 0) ?></b>分类</div>
         </div>
         <div class="row">
@@ -1553,6 +1973,44 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       e.preventDefault();
       var ta = canvas.parentNode.querySelector('textarea[data-rte]');
       if (ta && ta._rte) ta._rte.insertFiles(e.dataTransfer.files);
+    });
+  });
+})();
+</script>
+<script src="/assets/vendor/pinyin-pro.min.js"></script>
+<script>
+/* slug 自动生成：标题/名称输入时按拼音填充，手动改过就不再覆盖；清空后恢复自动 */
+(function () {
+  function slugify(text) {
+    if (!window.pinyinPro || !text) return '';
+    try {
+      var arr = window.pinyinPro.pinyin(text, { toneType: 'none', type: 'array', nonZh: 'consecutive' });
+      return arr.join('-').toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/-{2,}/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 120);
+    } catch (e) { return ''; }
+  }
+
+  document.querySelectorAll('form').forEach(function (form) {
+    var slug = form.querySelector('input[name="slug"]');
+    if (!slug || slug.value !== '') return; // 编辑已有记录不覆盖
+    var title = form.querySelector('input[name="title"], input[name="name"]');
+    if (!title) return;
+    var filling = false;
+    slug.addEventListener('input', function () {
+      if (filling) return;
+      slug.dataset.dirty = '1';
+      if (slug.value === '') delete slug.dataset.dirty;
+    });
+    title.addEventListener('input', function () {
+      if (slug.dataset.dirty) return;
+      var s = slugify(title.value);
+      if (s === '') return;
+      filling = true;
+      slug.value = s;
+      filling = false;
     });
   });
 })();

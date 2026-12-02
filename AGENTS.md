@@ -46,6 +46,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - 错误处理：保存类函数返回 `[bool, string]`（成败标志 + 用户可读消息）；唯一键冲突捕获 PDOException `23000` 转友好提示，其余错误原样带出。
 - 安全与内容：表单全走 CSRF 校验（`bootstrap.php`）；slug 限定 `[a-z0-9-]`；作品 `mark_key` 走白名单；后台密码 `password_hash`。
 - 文章正文 HTML：每个 `<h2>` 必须带 `id`（右侧目录自动生成）；作品「参数表」一行一条 `名称 | 内容`、「要点」每行一条（列表只展示前三条）。
+- 服务模块：表 `services`，后台「服务」视图管理；图片上传只收 `assets/uploads/services/` 相对路径（`service_image_path` 白名单）；收款码 / 客服号全局共用，存 settings `pay` 组与 contact；`migrate_nav_services()` 会在发布 / 进服务后台时给老库补「服务」导航项。
 - 数据库迁移：改表结构改 `app/schema.sql` 并在 `app/lib/install.php` 加迁移分支，不写独立迁移脚本。
 - 内容复用通道：AI 写文章走 `tools/posts-import.php`（JSON 驱动），导出复用走 `tools/posts-export.php`。
 - 静态页资产版本：`app/lib/publish.php` 写盘时经 `inject_asset_versions()` 给 style.css/main.js/fonts.css 引用自动注入 mtime 版本号；不走此通道需手工 bump `?v=` 的还有 `dist/works/*.html` 里的作品演示 iframe 引用（demo 源在 `app/assets/demos/`，发布时复制进 `dist/assets/demos/`）。
@@ -71,5 +72,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - GitHub Pages 走 Fastly，assets 缓存 max-age=600：推送后 10 分钟内边缘节点新旧混搭属正常；本地复核需强刷（Ctrl+F5）。
 - wiki 页 CSS 加载顺序约定：git/agent 页 wiki-shell.css 在页内内联 style 之前、doc 型两页（architecture/models）在内联之后；改 wiki 页样式时先核对各页当前顺序，勿随意重排。
 - 主站页头模板改动（`app/lib/render.php`、`app/templates/static/*.html`）后必须跑 `php tools/publish.php` 重新生成 `dist/`，否则线上 HTML 仍是旧结构（2026-11-30 主题图标空白即此因）；wiki 4 页头部是主站模板的同构手工拷贝、发布管线不覆盖，主站头部结构变更时要手工同步到这 4 页。
+- 本机 `tools/selftest.php` 会 `DELETE` posts / works 后重灌 seed，config.php 若指向真实库（wegetblog）会真清数据——跑之前先确认库指向，2026-12-02 曾误跑，靠 `tmp/seed.before-erp.json` 与 dist 复核才确认无损失。
+- `settings_save_form()` 是全字段覆盖式设计：只传部分字段会把 nav/footer/logbook/seo/contact 清空——CLI/测试调它必须传全量字段；站点设置的原始值可从清空前发布的 dist 页面逆向（nav→页头 nav、footer→main-menu、logbook→首页 Logbook 段、contact→about 页 mailto/github）。
 
 <!-- AGENTS.md 由 /init 更新于 2026-11-30 -->
