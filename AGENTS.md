@@ -75,6 +75,7 @@ php -S 127.0.0.1:8081 -t dist         # 本地前台预览 dist/
 - GitHub Pages 走 Fastly，assets 缓存 max-age=600：推送后 10 分钟内边缘节点新旧混搭属正常；本地复核需强刷（Ctrl+F5）。
 - wiki 页 CSS 加载顺序约定：git/agent 页 wiki-shell.css 在页内内联 style 之前、doc 型两页（architecture/models）在内联之后；改 wiki 页样式时先核对各页当前顺序，勿随意重排。
 - 主站页头模板改动（`app/lib/render.php`、`app/templates/static/*.html`）后必须跑 `php tools/publish.php` 重新生成 `dist/`，否则线上 HTML 仍是旧结构（2026-11-30 主题图标空白即此因）；wiki 4 页头部是主站模板的同构手工拷贝、发布管线不覆盖，主站头部结构变更时要手工同步到这 4 页。
+- 禁止用 PowerShell `Set-Content` / `Get-Content` 重写含中文的 UTF-8 文件（含 wiki 4 页）：中文 Windows 默认按 GBK 读写，多字节尾字节会与后续字符配对吞成 `?`（2026-12-06 wiki 4 页约 5100 处中文被吞、且损坏已被 commit，`git checkout --` 无效，靠 `git show <旧提交>` 才恢复）。批量改文本一律用 Python `read_bytes/write_bytes` 或 PHP，改后做解码校验（替换符计数=0）。
 - 本机 `tools/selftest.php` 会 `DELETE` posts / works 后重灌 seed，config.php 若指向真实库（wegetblog）会真清数据——跑之前先确认库指向，2026-12-02 曾误跑，靠 `tmp/seed.before-erp.json` 与 dist 复核才确认无损失。
 - `settings_save_form()` 是全字段覆盖式设计：只传部分字段会把 nav/footer/logbook/seo/contact 清空——CLI/测试调它必须传全量字段；站点设置的原始值可从清空前发布的 dist 页面逆向（nav→页头 nav、footer→main-menu、logbook→首页 Logbook 段、contact→about 页 mailto/github）。
 
